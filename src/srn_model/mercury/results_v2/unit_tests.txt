@@ -1,0 +1,13 @@
+test_calibration_numbers_from_cf1_cells_only (test_model_v2.ModelV2Test.test_calibration_numbers_from_cf1_cells_only) ... ok
+test_every_successful_path_traverses_healthy_and_failover (test_model_v2.ModelV2Test.test_every_successful_path_traverses_healthy_and_failover) ... ok
+test_per_cf_probe_is_diagnostic_and_matches_raw_definition (test_model_v2.ModelV2Test.test_per_cf_probe_is_diagnostic_and_matches_raw_definition) ... ok
+test_reachability_both_controllers (test_model_v2.ModelV2Test.test_reachability_both_controllers) ... ok
+test_routing_identical_to_v1 (test_model_v2.ModelV2Test.test_routing_identical_to_v1) ... ok
+test_t_v_only_delays_ready_it_never_changes_the_path (test_model_v2.ModelV2Test.test_t_v_only_delays_ready_it_never_changes_the_path) ... ok
+test_v1_reward_recovered_in_limit (test_model_v2.ModelV2Test.test_v1_reward_recovered_in_limit)
+t_v -> 0 and t_c = 8.619935 (v1 residual) reproduce the v1 CTMC rewards. ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.102s
+
+OK

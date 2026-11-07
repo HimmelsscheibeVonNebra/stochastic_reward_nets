@@ -1,0 +1,39 @@
+{
+  "trial_id": "E5_correlated_failure_P3_large_cf3_reg-up_cache1.0_r08",
+  "policy": "P3",
+  "experiment": "E5_correlated_failure",
+  "params": {
+    "image_class": "large",
+    "failed_node": "edge-vm-1",
+    "correlated_failure_size": 3,
+    "registry_state": "up",
+    "cache_hit_ratio": 1.0
+  },
+  "timestamps": {
+    "T_failure_injected": 1784205260.370528,
+    "T_failure_detected": 1784205260.7324123,
+    "T_recovery_started": 1784205264.4491518,
+    "T_container_create_started": 1784205264.449158,
+    "T_container_started": 1784205265.3269496,
+    "T_health_check_success": 1784205265.440143,
+    "T_service_restored": 1784205275.971352,
+    "T_trial_end": 1784205275.9713562
+  },
+  "action": {
+    "kind": "start_cached",
+    "target": "edge-vm-4",
+    "source": "local",
+    "reason": "P3: start from pre-pulled cached image",
+    "notes": []
+  },
+  "outcome": "restored",
+  "notes": [],
+  "derived": {
+    "detection_time": 0.36188435554504395,
+    "pull_time": null,
+    "container_start_time": 0.8777916431427002,
+    "health_check_time": 0.11319351196289062,
+    "cold_start_time": 0.11319351196289062,
+    "recovery_time": 15.600824117660522
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "trial_id": "E7_registry_loss_only_P2_large_cf2_reg-up_cache1.0_r10",
+  "policy": "P2",
+  "experiment": "E7_registry_loss_only",
+  "params": {
+    "image_class": "large",
+    "failed_node": "edge-vm-1",
+    "correlated_failure_size": 2,
+    "registry_state": "up",
+    "cache_hit_ratio": 1.0
+  },
+  "timestamps": {
+    "T_failure_injected": 1791303369.9277823,
+    "T_failure_detected": 1791303370.290834,
+    "T_trial_end": 1791303376.9933634
+  },
+  "action": {
+    "kind": "degraded",
+    "target": null,
+    "source": null,
+    "reason": "P2: no backup with capacity + reachable primary registry",
+    "notes": []
+  },
+  "outcome": "degraded",
+  "notes": [
+    "P2: no backup with capacity + reachable primary registry"
+  ],
+  "derived": {
+    "detection_time": 0.3630516529083252,
+    "pull_time": null,
+    "container_start_time": null,
+    "health_check_time": null,
+    "cold_start_time": null,
+    "recovery_time": null
+  }
+}

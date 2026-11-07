@@ -1,0 +1,18 @@
+[2026-10-06T20:08:24Z] waiting for E7_COMPLETE in results/campaign_e7.log
+[2026-10-06T20:08:54Z] E7 complete. Verifying controller source is the expected pristine version
+created backup controller/recovery_controller.py.bak.20261006
+patched controller: --domain-aware added, default behaviour unchanged
+patched v3 from pristine backup (force_cache_miss + controller_flags)
+syntax ok
+10/10 policy tests passed
+experiment E8_domain_aware: 12 combos x 10 repeats = 120 trials
+--- VM state ---
+ 6     edge-vm-6   running
+ 445   edge-vm-4   running
+ 446   edge-vm-5   running
+ 524   edge-vm-1   running
+ 525   edge-vm-2   running
+ 526   edge-vm-3   running
+
+[2026-10-06T20:08:55Z] launching E8 (120 trials)
+[2026-10-06T20:08:55Z] detached pid=2529204  log=results/campaign_e8.log

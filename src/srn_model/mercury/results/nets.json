@@ -1,0 +1,7870 @@
+[
+  {
+    "name": "P1CF1",
+    "policy": 1,
+    "scenario": "CF1",
+    "cf": 1,
+    "failed": [
+      1
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 3,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 0,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P1CF2",
+    "policy": 1,
+    "scenario": "CF2",
+    "cf": 2,
+    "failed": [
+      1,
+      2
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 2,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 0,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P1CF3",
+    "policy": 1,
+    "scenario": "CF3",
+    "cf": 3,
+    "failed": [
+      1,
+      2,
+      3
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 1,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 0,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P1CF4",
+    "policy": 1,
+    "scenario": "CF4",
+    "cf": 4,
+    "failed": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 0,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 0,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P1CF5",
+    "policy": 1,
+    "scenario": "CF5",
+    "cf": 5,
+    "failed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 0,
+      "primary": 0,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 0,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P2CF1",
+    "policy": 2,
+    "scenario": "CF1",
+    "cf": 1,
+    "failed": [
+      1
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 3,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 1,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P2CF2",
+    "policy": 2,
+    "scenario": "CF2",
+    "cf": 2,
+    "failed": [
+      1,
+      2
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 2,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 1,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P2CF3",
+    "policy": 2,
+    "scenario": "CF3",
+    "cf": 3,
+    "failed": [
+      1,
+      2,
+      3
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 1,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 1,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P2CF4",
+    "policy": 2,
+    "scenario": "CF4",
+    "cf": 4,
+    "failed": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 0,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 1,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P2CF5",
+    "policy": 2,
+    "scenario": "CF5",
+    "cf": 5,
+    "failed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 0,
+      "primary": 0,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 1,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P3CF1",
+    "policy": 3,
+    "scenario": "CF1",
+    "cf": 1,
+    "failed": [
+      1
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 3,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 1,
+      "allowPrimary": 0,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P3CF2",
+    "policy": 3,
+    "scenario": "CF2",
+    "cf": 2,
+    "failed": [
+      1,
+      2
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 2,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 1,
+      "allowPrimary": 0,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P3CF3",
+    "policy": 3,
+    "scenario": "CF3",
+    "cf": 3,
+    "failed": [
+      1,
+      2,
+      3
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 1,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 1,
+      "allowPrimary": 0,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P3CF4",
+    "policy": 3,
+    "scenario": "CF4",
+    "cf": 4,
+    "failed": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 0,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 1,
+      "allowPrimary": 0,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P3CF5",
+    "policy": 3,
+    "scenario": "CF5",
+    "cf": 5,
+    "failed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 0,
+      "primary": 0,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 1,
+      "allowPrimary": 0,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P4CF1",
+    "policy": 4,
+    "scenario": "CF1",
+    "cf": 1,
+    "failed": [
+      1
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 3,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 1,
+      "allowMirror": 1
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P4CF2",
+    "policy": 4,
+    "scenario": "CF2",
+    "cf": 2,
+    "failed": [
+      1,
+      2
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 2,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 1,
+      "allowMirror": 1
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P4CF3",
+    "policy": 4,
+    "scenario": "CF3",
+    "cf": 3,
+    "failed": [
+      1,
+      2,
+      3
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 1,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 1,
+      "allowMirror": 1
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P4CF4",
+    "policy": 4,
+    "scenario": "CF4",
+    "cf": 4,
+    "failed": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 0,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 1,
+      "allowMirror": 1
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P4CF5",
+    "policy": 4,
+    "scenario": "CF5",
+    "cf": 5,
+    "failed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 0,
+      "primary": 0,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 1,
+      "allowMirror": 1
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P5CF1",
+    "policy": 5,
+    "scenario": "CF1",
+    "cf": 1,
+    "failed": [
+      1
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 3,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 1,
+      "allowPrimary": 1,
+      "allowMirror": 1
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P5CF2",
+    "policy": 5,
+    "scenario": "CF2",
+    "cf": 2,
+    "failed": [
+      1,
+      2
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 2,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 1,
+      "allowPrimary": 1,
+      "allowMirror": 1
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P5CF3",
+    "policy": 5,
+    "scenario": "CF3",
+    "cf": 3,
+    "failed": [
+      1,
+      2,
+      3
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 1,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 1,
+      "allowPrimary": 1,
+      "allowMirror": 1
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P5CF4",
+    "policy": 5,
+    "scenario": "CF4",
+    "cf": 4,
+    "failed": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 0,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 1,
+      "allowPrimary": 1,
+      "allowMirror": 1
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P5CF5",
+    "policy": 5,
+    "scenario": "CF5",
+    "cf": 5,
+    "failed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 0,
+      "primary": 0,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 1,
+      "allowPrimary": 1,
+      "allowMirror": 1
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P2S14",
+    "policy": 2,
+    "scenario": "S14",
+    "cf": 4,
+    "failed": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 0,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 1,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P2S15",
+    "policy": 2,
+    "scenario": "S15",
+    "cf": 2,
+    "failed": [
+      1,
+      5
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 3,
+      "primary": 0,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 1,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P2S16",
+    "policy": 2,
+    "scenario": "S16",
+    "cf": 2,
+    "failed": [
+      1,
+      6
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 3,
+      "primary": 1,
+      "spare": 0,
+      "mirror": 0,
+      "allowCache": 0,
+      "allowPrimary": 1,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P2S156",
+    "policy": 2,
+    "scenario": "S156",
+    "cf": 3,
+    "failed": [
+      1,
+      5,
+      6
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 3,
+      "primary": 0,
+      "spare": 0,
+      "mirror": 0,
+      "allowCache": 0,
+      "allowPrimary": 1,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P3S14",
+    "policy": 3,
+    "scenario": "S14",
+    "cf": 4,
+    "failed": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 0,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 1,
+      "allowPrimary": 0,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P3S15",
+    "policy": 3,
+    "scenario": "S15",
+    "cf": 2,
+    "failed": [
+      1,
+      5
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 3,
+      "primary": 0,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 1,
+      "allowPrimary": 0,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P3S16",
+    "policy": 3,
+    "scenario": "S16",
+    "cf": 2,
+    "failed": [
+      1,
+      6
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 3,
+      "primary": 1,
+      "spare": 0,
+      "mirror": 0,
+      "allowCache": 1,
+      "allowPrimary": 0,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P3S156",
+    "policy": 3,
+    "scenario": "S156",
+    "cf": 3,
+    "failed": [
+      1,
+      5,
+      6
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 3,
+      "primary": 0,
+      "spare": 0,
+      "mirror": 0,
+      "allowCache": 1,
+      "allowPrimary": 0,
+      "allowMirror": 0
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P4S14",
+    "policy": 4,
+    "scenario": "S14",
+    "cf": 4,
+    "failed": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 0,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 1,
+      "allowMirror": 1
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P4S15",
+    "policy": 4,
+    "scenario": "S15",
+    "cf": 2,
+    "failed": [
+      1,
+      5
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 3,
+      "primary": 0,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 0,
+      "allowPrimary": 1,
+      "allowMirror": 1
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P4S16",
+    "policy": 4,
+    "scenario": "S16",
+    "cf": 2,
+    "failed": [
+      1,
+      6
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 3,
+      "primary": 1,
+      "spare": 0,
+      "mirror": 0,
+      "allowCache": 0,
+      "allowPrimary": 1,
+      "allowMirror": 1
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P4S156",
+    "policy": 4,
+    "scenario": "S156",
+    "cf": 3,
+    "failed": [
+      1,
+      5,
+      6
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 3,
+      "primary": 0,
+      "spare": 0,
+      "mirror": 0,
+      "allowCache": 0,
+      "allowPrimary": 1,
+      "allowMirror": 1
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P5S14",
+    "policy": 5,
+    "scenario": "S14",
+    "cf": 4,
+    "failed": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 0,
+      "primary": 1,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 1,
+      "allowPrimary": 1,
+      "allowMirror": 1
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P5S15",
+    "policy": 5,
+    "scenario": "S15",
+    "cf": 2,
+    "failed": [
+      1,
+      5
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 3,
+      "primary": 0,
+      "spare": 1,
+      "mirror": 1,
+      "allowCache": 1,
+      "allowPrimary": 1,
+      "allowMirror": 1
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P5S16",
+    "policy": 5,
+    "scenario": "S16",
+    "cf": 2,
+    "failed": [
+      1,
+      6
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 3,
+      "primary": 1,
+      "spare": 0,
+      "mirror": 0,
+      "allowCache": 1,
+      "allowPrimary": 1,
+      "allowMirror": 1
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  },
+  {
+    "name": "P5S156",
+    "policy": 5,
+    "scenario": "S156",
+    "cf": 3,
+    "failed": [
+      1,
+      5,
+      6
+    ],
+    "places": {
+      "control": 1,
+      "decision": 0,
+      "pullPrimary": 0,
+      "pullMirror": 0,
+      "imageReady": 0,
+      "running": 0,
+      "ready": 0,
+      "blocked": 0,
+      "backups": 3,
+      "primary": 0,
+      "spare": 0,
+      "mirror": 0,
+      "allowCache": 1,
+      "allowPrimary": 1,
+      "allowMirror": 1
+    },
+    "transitions": [
+      {
+        "name": "controlDone",
+        "kind": "timed",
+        "inputs": [
+          "control"
+        ],
+        "outputs": [
+          "decision"
+        ],
+        "delay": 8.61993506749471
+      },
+      {
+        "name": "cached",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "allowCache"
+        ],
+        "outputs": [
+          "imageReady",
+          "backups",
+          "allowCache"
+        ],
+        "priority": 4,
+        "inhibitors": []
+      },
+      {
+        "name": "primaryBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "backups",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": []
+      },
+      {
+        "name": "primarySpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "outputs": [
+          "pullPrimary",
+          "spare",
+          "primary",
+          "allowPrimary"
+        ],
+        "priority": 3,
+        "inhibitors": [
+          "backups"
+        ]
+      },
+      {
+        "name": "mirrorBackup",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "backups",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary"
+        ]
+      },
+      {
+        "name": "mirrorSpare",
+        "kind": "immediate",
+        "inputs": [
+          "decision",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "outputs": [
+          "pullMirror",
+          "spare",
+          "mirror",
+          "allowMirror"
+        ],
+        "priority": 2,
+        "inhibitors": [
+          "primary",
+          "backups"
+        ]
+      },
+      {
+        "name": "noPath",
+        "kind": "immediate",
+        "inputs": [
+          "decision"
+        ],
+        "outputs": [
+          "blocked"
+        ],
+        "priority": 1,
+        "inhibitors": []
+      },
+      {
+        "name": "pullPrimaryDone",
+        "kind": "timed",
+        "inputs": [
+          "pullPrimary"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "pullMirrorDone",
+        "kind": "timed",
+        "inputs": [
+          "pullMirror"
+        ],
+        "outputs": [
+          "imageReady"
+        ],
+        "delay": 10.14044516881307
+      },
+      {
+        "name": "startDone",
+        "kind": "timed",
+        "inputs": [
+          "imageReady"
+        ],
+        "outputs": [
+          "running"
+        ],
+        "delay": 0.6725141207377116
+      },
+      {
+        "name": "healthDone",
+        "kind": "timed",
+        "inputs": [
+          "running"
+        ],
+        "outputs": [
+          "ready"
+        ],
+        "delay": 0.11342339515686035
+      }
+    ]
+  }
+]

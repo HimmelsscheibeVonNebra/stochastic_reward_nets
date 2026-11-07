@@ -1,0 +1,41 @@
+{
+  "trial_id": "E9_container_mode_check_P5_medium_cf1_reg-up_cache1.0_r08",
+  "policy": "P5",
+  "experiment": "E9_container_mode_check",
+  "params": {
+    "image_class": "medium",
+    "failed_node": "edge-vm-1",
+    "correlated_failure_size": 1,
+    "registry_state": "up",
+    "cache_hit_ratio": 1.0,
+    "controller": "baseline",
+    "nodes_down": false
+  },
+  "timestamps": {
+    "T_failure_injected": 1791416691.4230149,
+    "T_failure_detected": 1791416691.3504953,
+    "T_recovery_started": 1791416695.0110002,
+    "T_container_create_started": 1791416695.0110044,
+    "T_container_started": 1791416695.877496,
+    "T_health_check_success": 1791416695.992969,
+    "T_service_restored": 1791416698.671776,
+    "T_trial_end": 1791416698.67178
+  },
+  "action": {
+    "kind": "start_cached",
+    "target": "edge-vm-2",
+    "source": "local",
+    "reason": "P5: cached image available, start now",
+    "notes": []
+  },
+  "outcome": "restored",
+  "notes": [],
+  "derived": {
+    "detection_time": -0.07251954078674316,
+    "pull_time": null,
+    "container_start_time": 0.8664915561676025,
+    "health_check_time": 0.11547303199768066,
+    "cold_start_time": 0.11547303199768066,
+    "recovery_time": 7.248761177062988
+  }
+}

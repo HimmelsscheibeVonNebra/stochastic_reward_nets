@@ -1,0 +1,41 @@
+{
+  "trial_id": "E9_container_mode_check_P3_medium_cf1_reg-up_cache1.0_r04",
+  "policy": "P3",
+  "experiment": "E9_container_mode_check",
+  "params": {
+    "image_class": "medium",
+    "failed_node": "edge-vm-1",
+    "correlated_failure_size": 1,
+    "registry_state": "up",
+    "cache_hit_ratio": 1.0,
+    "controller": "baseline",
+    "nodes_down": false
+  },
+  "timestamps": {
+    "T_failure_injected": 1791415973.4025311,
+    "T_failure_detected": 1791415973.3398144,
+    "T_recovery_started": 1791415976.9247875,
+    "T_container_create_started": 1791415976.9247935,
+    "T_container_started": 1791415977.7805803,
+    "T_health_check_success": 1791415977.898121,
+    "T_service_restored": 1791415980.587091,
+    "T_trial_end": 1791415980.5870955
+  },
+  "action": {
+    "kind": "start_cached",
+    "target": "edge-vm-2",
+    "source": "local",
+    "reason": "P3: start from pre-pulled cached image",
+    "notes": []
+  },
+  "outcome": "restored",
+  "notes": [],
+  "derived": {
+    "detection_time": -0.06271672248840332,
+    "pull_time": null,
+    "container_start_time": 0.8557868003845215,
+    "health_check_time": 0.11754083633422852,
+    "cold_start_time": 0.11754083633422852,
+    "recovery_time": 7.1845598220825195
+  }
+}

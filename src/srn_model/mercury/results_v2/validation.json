@@ -1,0 +1,8 @@
+{
+  "cases": 114,
+  "max_cdf_error": 1.831040439270737e-07,
+  "max_reward_error": 5.970258643017701e-08,
+  "quadrature_max_difference": 4.712555545793862e-08,
+  "monte_carlo_samples_per_case": 200000,
+  "all_checks_passed": true
+}

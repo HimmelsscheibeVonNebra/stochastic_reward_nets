@@ -1,0 +1,40 @@
+{
+  "trial_id": "E8_domain_aware_P5_large_cf5_reg-up_cache1.0_r10",
+  "policy": "P5",
+  "experiment": "E8_domain_aware",
+  "params": {
+    "image_class": "large",
+    "failed_node": "edge-vm-1",
+    "correlated_failure_size": 5,
+    "registry_state": "up",
+    "cache_hit_ratio": 1.0,
+    "controller": "domain-aware"
+  },
+  "timestamps": {
+    "T_failure_injected": 1791325056.126403,
+    "T_failure_detected": 1791325056.4429982,
+    "T_recovery_started": 1791325058.5168185,
+    "T_image_pull_started": 1791325058.5168228,
+    "T_image_pull_finished": 1791325184.3240428,
+    "T_trial_end": 1791325184.3240654
+  },
+  "action": {
+    "kind": "pull_and_start",
+    "target": "edge-vm-6",
+    "source": "mirror",
+    "reason": "P5: pull from mirror",
+    "notes": []
+  },
+  "outcome": "failed",
+  "notes": [
+    "image pull exceeded action_timeout=120.0s (registry too slow/unreachable)"
+  ],
+  "derived": {
+    "detection_time": 0.31659507751464844,
+    "pull_time": 125.80721998214722,
+    "container_start_time": null,
+    "health_check_time": null,
+    "cold_start_time": null,
+    "recovery_time": null
+  }
+}

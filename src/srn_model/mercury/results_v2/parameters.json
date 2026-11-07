@@ -1,0 +1,237 @@
+{
+  "sla_seconds": 30.0,
+  "calibration": {
+    "baseline": {
+      "controller": "baseline",
+      "variant": "cf1cal",
+      "probe": 2.808,
+      "pull": 8.4225,
+      "start": 0.4385,
+      "health": 0.11625,
+      "failover": 10.103250000000001,
+      "mirror_scale": 1.0,
+      "detect_not_modelled": 0.38150000000000006,
+      "cells": {
+        "P2": {
+          "detect": 0.374,
+          "probe": 1.292,
+          "pull": 8.653,
+          "start": 0.491,
+          "health": 0.117,
+          "failover": 10.102
+        },
+        "P3": {
+          "detect": 0.379,
+          "probe": 6.404,
+          "pull": 0.0,
+          "start": 0.355,
+          "health": 0.114,
+          "failover": 10.101
+        },
+        "P4": {
+          "detect": 0.391,
+          "probe": 1.852,
+          "pull": 8.192,
+          "start": 0.487,
+          "health": 0.117,
+          "failover": 10.102
+        },
+        "P5": {
+          "detect": 0.382,
+          "probe": 1.684,
+          "pull": 0.0,
+          "start": 0.421,
+          "health": 0.117,
+          "failover": 10.108
+        }
+      },
+      "pull_cells": [
+        "P2",
+        "P4"
+      ],
+      "trials_per_cell": {
+        "P2": 10,
+        "P3": 10,
+        "P4": 10,
+        "P5": 10
+      },
+      "source": "data/srn_3090_e7/summary/phase_breakdown.csv",
+      "detect_probe_trials_per_cell": {
+        "P2": 10,
+        "P3": 9,
+        "P4": 10,
+        "P5": 10
+      }
+    },
+    "domain-aware": {
+      "controller": "domain-aware",
+      "variant": "cf1cal",
+      "probe": 1.8667500000000001,
+      "pull": 8.937999999999999,
+      "start": 0.5255,
+      "health": 0.11725000000000001,
+      "failover": 2.1765,
+      "mirror_scale": 1.0,
+      "detect_not_modelled": 0.3725,
+      "cells": {
+        "P2": {
+          "detect": 0.382,
+          "probe": 3.515,
+          "pull": 9.202,
+          "start": 1.057,
+          "health": 0.117,
+          "failover": 2.457
+        },
+        "P3": {
+          "detect": 0.366,
+          "probe": 1.327,
+          "pull": 0.0,
+          "start": 0.288,
+          "health": 0.117,
+          "failover": 2.084
+        },
+        "P4": {
+          "detect": 0.367,
+          "probe": 1.284,
+          "pull": 8.674,
+          "start": 0.467,
+          "health": 0.117,
+          "failover": 2.083
+        },
+        "P5": {
+          "detect": 0.375,
+          "probe": 1.341,
+          "pull": 0.0,
+          "start": 0.29,
+          "health": 0.118,
+          "failover": 2.082
+        }
+      },
+      "pull_cells": [
+        "P2",
+        "P4"
+      ],
+      "trials_per_cell": {
+        "P2": 10,
+        "P3": 10,
+        "P4": 10,
+        "P5": 10
+      },
+      "source": "data/srn_3090_e7/summary/phase_breakdown.csv",
+      "detect_probe_trials_per_cell": {
+        "P2": 10,
+        "P3": 10,
+        "P4": 10,
+        "P5": 10
+      }
+    }
+  },
+  "per_cf_probe_diagnostic": {
+    "baseline": {
+      "CF3": {
+        "probe": 3.66125,
+        "cells": 4,
+        "per_cell": {
+          "P2": 2.74,
+          "P3": 6.004,
+          "P4": 2.731,
+          "P5": 3.17
+        },
+        "source": "data/srn_3090_e7/summary/phase_breakdown.csv"
+      },
+      "CF5": {
+        "probe": 5.646,
+        "cells": 2,
+        "per_cell": {
+          "P4": 5.615,
+          "P5": 5.677
+        },
+        "source": "data/srn_3090_e7/summary/phase_breakdown.csv"
+      },
+      "S14": {
+        "probe": 1.9995728651682534,
+        "cells": 3,
+        "per_cell": {
+          "P2": 1.2673586845397948,
+          "P4": 2.3313148498535154,
+          "P5": 2.40004506111145
+        },
+        "source": "data/srn_3090_e7/raw/E7_cache_loss_only"
+      },
+      "S15": {
+        "probe": 6.701492293675741,
+        "cells": 3,
+        "per_cell": {
+          "P3": 6.718279957771301,
+          "P4": 6.680725765228272,
+          "P5": 6.705471158027649
+        },
+        "source": "data/srn_3090_e7/raw/E7_registry_loss_only"
+      },
+      "S16": {
+        "probe": 5.544418907165527,
+        "cells": 4,
+        "per_cell": {
+          "P2": 3.882432723045349,
+          "P3": 6.099889492988586,
+          "P4": 6.091575646400452,
+          "P5": 6.103777766227722
+        },
+        "source": "data/srn_3090_e7/raw/E7_mirror_loss_only"
+      },
+      "S156": {
+        "probe": 9.385729718208314,
+        "cells": 2,
+        "per_cell": {
+          "P3": 9.378790664672852,
+          "P5": 9.392668771743775
+        },
+        "source": "data/srn_3090_e7/raw/E7_both_registries_loss"
+      }
+    },
+    "domain-aware": {
+      "CF3": {
+        "probe": 2.755,
+        "cells": 4,
+        "per_cell": {
+          "P2": 2.752,
+          "P3": 2.783,
+          "P4": 2.723,
+          "P5": 2.762
+        },
+        "source": "data/srn_3090_e7/summary/phase_breakdown.csv"
+      },
+      "CF5": {
+        "probe": 2.262,
+        "cells": 2,
+        "per_cell": {
+          "P4": 2.119,
+          "P5": 2.405
+        },
+        "source": "data/srn_3090_e7/summary/phase_breakdown.csv"
+      }
+    }
+  },
+  "notation_additions": {
+    "healthy": "P_W",
+    "failoverDone": "t_v"
+  },
+  "redo_present": true,
+  "v1_parameters": {
+    "image": "large",
+    "ctrl": 8.61993506749471,
+    "start": 0.6725141207377116,
+    "health": 0.11342339515686035,
+    "pull": 10.14044516881307,
+    "search_per_failure": 0.0,
+    "mirror_scale": 1.0,
+    "sources": {
+      "data/srn_3090/data/srn/srn_parameters.json": "1d886a2a36a0f2032d590029896d8c843dcbe103cf2610bc6da80bb6edeb5354",
+      "data/srn_3090/data/summary/E2_single_failure_summary.csv": "be8b0e1ce18cd6bc9c245aee4a6791303f7f0a94cf9eb6eb82b5b8315ca851ee"
+    }
+  },
+  "sources": {
+    "data/srn_3090_e7/summary/phase_breakdown.csv": "779e6c1bfd8df2a6df61b811a00a9967555b2e5130c15aa40ed4abb9ed1d9963",
+    "data/srn_3090_e7/summary/E7_combined_summary.csv": "acbe762f34c481d6b264fa269800648386c8b3fc94cd981cf44b48de49a2caa7"
+  }
+}

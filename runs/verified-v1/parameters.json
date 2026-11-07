@@ -1,0 +1,13 @@
+{
+  "image": "large",
+  "ctrl": 8.61993506749471,
+  "start": 0.6725141207377116,
+  "health": 0.11342339515686035,
+  "pull": 10.14044516881307,
+  "search_per_failure": 0.0,
+  "mirror_scale": 1.0,
+  "sources": {
+    "data/srn_3090/data/srn/srn_parameters.json": "1d886a2a36a0f2032d590029896d8c843dcbe103cf2610bc6da80bb6edeb5354",
+    "data/srn_3090/data/summary/E2_single_failure_summary.csv": "be8b0e1ce18cd6bc9c245aee4a6791303f7f0a94cf9eb6eb82b5b8315ca851ee"
+  }
+}

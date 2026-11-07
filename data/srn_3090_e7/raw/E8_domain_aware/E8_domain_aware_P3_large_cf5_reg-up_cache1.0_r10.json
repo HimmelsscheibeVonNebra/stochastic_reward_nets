@@ -1,0 +1,37 @@
+{
+  "trial_id": "E8_domain_aware_P3_large_cf5_reg-up_cache1.0_r10",
+  "policy": "P3",
+  "experiment": "E8_domain_aware",
+  "params": {
+    "image_class": "large",
+    "failed_node": "edge-vm-1",
+    "correlated_failure_size": 5,
+    "registry_state": "up",
+    "cache_hit_ratio": 1.0,
+    "controller": "domain-aware"
+  },
+  "timestamps": {
+    "T_failure_injected": 1791321804.0775673,
+    "T_failure_detected": 1791321804.4394867,
+    "T_trial_end": 1791321806.8745706
+  },
+  "action": {
+    "kind": "degraded",
+    "target": null,
+    "source": null,
+    "reason": "P3: no backup with cached image (cache miss)",
+    "notes": []
+  },
+  "outcome": "degraded",
+  "notes": [
+    "P3: no backup with cached image (cache miss)"
+  ],
+  "derived": {
+    "detection_time": 0.3619194030761719,
+    "pull_time": null,
+    "container_start_time": null,
+    "health_check_time": null,
+    "cold_start_time": null,
+    "recovery_time": null
+  }
+}

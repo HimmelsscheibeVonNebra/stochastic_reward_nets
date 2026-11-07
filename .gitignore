@@ -1,0 +1,15 @@
+# macOS / 캐시
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+
+# 대용량 배포 자산 — git에 미포함(로컬에만 보관)
+# Java 8 런타임(203MB), 원본 ZIP 2개(82MB/167MB).
+# Mercury JAR(90MB)은 실행에 필수라 포함.
+src/srn_model/tools/extracted/java8/
+src/srn_model/tools/SRN-실행환경.zip
+src/srn_model/tools/Mercury6.2-no-jre.zip
+
+# 강의 중 생성물
+work/

@@ -1,0 +1,12 @@
+evalTime=1.0;
+SPN SingleMachine {
+ place Up(tokens=1);
+ place Down(tokens=0);
+ timedTransition Fail(inputs=[Up], outputs=[Down], delay=100);
+ timedTransition Repair(inputs=[Down], outputs=[Up], delay=10);
+ metric avail = transientAnalysis(time=evalTime, expression="P{#Up=1}");
+}
+for evalTime in [1.0,2.0,5.0,10.0,20.0,50.0,100.0,200.0] {
+ result = solve(SingleMachine,avail);
+ println("RESULT,up_start,"..evalTime..","..result);
+}

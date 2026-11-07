@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/Users/mingi_kyung/papers/20260702-Docker Image-Aware Availability Modeling for Edge Computing Under Correlated Failures/src/srn_model/tools/extracted/java8/zulu8.96.0.19-ca-jdk8.0.502-macosx_aarch64/Contents/Home/bin/java",
+    "-Djava.awt.headless=true",
+    "-Dsun.net.client.defaultConnectTimeout=1000",
+    "-Dsun.net.client.defaultReadTimeout=1000",
+    "-Xmx2048m",
+    "-jar",
+    "/Users/mingi_kyung/papers/20260702-Docker Image-Aware Availability Modeling for Edge Computing Under Correlated Failures/src/srn_model/tools/extracted/environment/Mercury6.2.jar",
+    "-cli",
+    "/Users/mingi_kyung/papers/20260702-Docker Image-Aware Availability Modeling for Edge Computing Under Correlated Failures/src/srn_model/mercury/results/image_aware.mry"
+  ],
+  "jar_sha256": "c70adbdcfe3c947161a4d59fe714a47125dd817692dc7e22313118f3d871d3c9",
+  "java_version": "openjdk version \"1.8.0_502\"\nOpenJDK Runtime Environment (Zulu 8.96.0.19-CA-macos-aarch64) (build 1.8.0_502-b07)\nOpenJDK 64-Bit Server VM (Zulu 8.96.0.19-CA-macos-aarch64) (build 25.502-b07, mixed mode)\n"
+}

@@ -1,0 +1,3282 @@
+=== [2026-10-06T20:08:55] START E8_domain_aware ===
+experiment E8_domain_aware: 12 combos x 10 repeats = 120 trials
+  trial E8_domain_aware_P2_large_cf1_reg-up_cache1.0_r01
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.11:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.12:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.13:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 206,
+  "ok": 129,
+  "failed": 77,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791317349.4720984,
+  "detected_ts": 1791317349.6726108,
+  "recovery_ts": 1791317364.8161156,
+  "service_outage_time": 7.7,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791317349.6726108,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791317372.8213718
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf1_reg-up_cache1.0_r02
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.13:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.12:22 already exists, disabling multiplexing
+{
+  "total": 202,
+  "ok": 130,
+  "failed": 72,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791317396.5955923,
+  "detected_ts": 1791317396.7961118,
+  "recovery_ts": 1791317410.9296076,
+  "service_outage_time": 7.2,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791317396.7961118,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791317419.0290096
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf1_reg-up_cache1.0_r03
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.12:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.13:22 already exists, disabling multiplexing
+{
+  "total": 203,
+  "ok": 129,
+  "failed": 74,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791317444.9136224,
+  "detected_ts": 1791317445.114188,
+  "recovery_ts": 1791317459.6475947,
+  "service_outage_time": 7.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791317445.114188,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791317467.6513557
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf1_reg-up_cache1.0_r04
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.13:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.12:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 202,
+  "ok": 129,
+  "failed": 73,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791317493.8255715,
+  "detected_ts": 1791317494.026099,
+  "recovery_ts": 1791317508.3593843,
+  "service_outage_time": 7.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791317494.026099,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791317516.362827
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf1_reg-up_cache1.0_r05
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.13:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.12:22 already exists, disabling multiplexing
+{
+  "total": 203,
+  "ok": 129,
+  "failed": 74,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791317542.432942,
+  "detected_ts": 1791317542.633478,
+  "recovery_ts": 1791317557.1677887,
+  "service_outage_time": 7.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791317542.633478,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791317565.1842377
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf1_reg-up_cache1.0_r06
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.12:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.13:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 203,
+  "ok": 129,
+  "failed": 74,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791317591.239597,
+  "detected_ts": 1791317591.4400976,
+  "recovery_ts": 1791317605.9833846,
+  "service_outage_time": 7.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791317591.4400976,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791317613.983595
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf1_reg-up_cache1.0_r07
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.13:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.12:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 203,
+  "ok": 129,
+  "failed": 74,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791317639.9375513,
+  "detected_ts": 1791317640.1380718,
+  "recovery_ts": 1791317654.6715622,
+  "service_outage_time": 7.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791317640.1380718,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791317662.6870768
+    }
+  ]
+}
+client_loop: send disconnect: Broken pipe
+  trial E8_domain_aware_P2_large_cf1_reg-up_cache1.0_r08
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.13:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.12:22 already exists, disabling multiplexing
+{
+  "total": 203,
+  "ok": 129,
+  "failed": 74,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791317688.5699742,
+  "detected_ts": 1791317688.7704816,
+  "recovery_ts": 1791317703.3042908,
+  "service_outage_time": 7.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791317688.7704816,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791317711.304649
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf1_reg-up_cache1.0_r09
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.13:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.12:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 202,
+  "ok": 129,
+  "failed": 73,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791317737.4589193,
+  "detected_ts": 1791317737.6594703,
+  "recovery_ts": 1791317751.9951668,
+  "service_outage_time": 7.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791317737.6594703,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791317760.0104938
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf1_reg-up_cache1.0_r10
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.13:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.12:22 already exists, disabling multiplexing
+{
+  "total": 203,
+  "ok": 129,
+  "failed": 74,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791317785.9752963,
+  "detected_ts": 1791317786.1759372,
+  "recovery_ts": 1791317800.7095926,
+  "service_outage_time": 7.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791317786.1759372,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791317808.7220807
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf3_reg-up_cache1.0_r01
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.13:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.12:22 already exists, disabling multiplexing
+{
+  "total": 201,
+  "ok": 129,
+  "failed": 72,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791317834.598784,
+  "detected_ts": 1791317834.799269,
+  "recovery_ts": 1791317848.932042,
+  "service_outage_time": 7.2,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791317834.799269,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791317856.9399896
+    }
+  ]
+}
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+    ! edge-vm-1 did not come back within 120s
+client_loop: send disconnect: Broken pipe
+  trial E8_domain_aware_P2_large_cf3_reg-up_cache1.0_r02
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ssh: connect to host 192.168.10.11 port 22: Connection refused
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+client_loop: send disconnect: Broken pipe
+{
+  "total": 178,
+  "ok": 81,
+  "failed": 97,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791317987.6424441,
+  "detected_ts": 1791317987.8428717,
+  "recovery_ts": 1791318006.7255673,
+  "service_outage_time": 9.7,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791317987.8428717,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791318014.8207598
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf3_reg-up_cache1.0_r03
+client_loop: send disconnect: Broken pipe
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+client_loop: send disconnect: Broken pipe
+{
+  "total": 200,
+  "ok": 129,
+  "failed": 71,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791318038.8340566,
+  "detected_ts": 1791318039.0346315,
+  "recovery_ts": 1791318052.9651005,
+  "service_outage_time": 7.1,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791318039.0346315,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791318060.9767134
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf3_reg-up_cache1.0_r04
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+client_loop: send disconnect: Broken pipe
+{
+  "total": 201,
+  "ok": 129,
+  "failed": 72,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791318084.7807248,
+  "detected_ts": 1791318084.9812326,
+  "recovery_ts": 1791318099.1150417,
+  "service_outage_time": 7.2,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791318084.9812326,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791318107.1429458
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf3_reg-up_cache1.0_r05
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+{
+  "total": 200,
+  "ok": 129,
+  "failed": 71,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791318131.3762586,
+  "detected_ts": 1791318131.5768666,
+  "recovery_ts": 1791318145.508918,
+  "service_outage_time": 7.1,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791318131.5768666,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791318153.5442326
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf3_reg-up_cache1.0_r06
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 201,
+  "ok": 129,
+  "failed": 72,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791318177.180877,
+  "detected_ts": 1791318177.3814044,
+  "recovery_ts": 1791318191.517249,
+  "service_outage_time": 7.2,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791318177.3814044,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791318199.5315046
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf3_reg-up_cache1.0_r07
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 204,
+  "ok": 129,
+  "failed": 75,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791318223.4936256,
+  "detected_ts": 1791318223.6942031,
+  "recovery_ts": 1791318238.4319177,
+  "service_outage_time": 7.5,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791318223.6942031,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791318246.4405842
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf3_reg-up_cache1.0_r08
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 199,
+  "ok": 126,
+  "failed": 73,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791318270.8030958,
+  "detected_ts": 1791318271.003534,
+  "recovery_ts": 1791318285.337009,
+  "service_outage_time": 7.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791318271.003534,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791318293.353264
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf3_reg-up_cache1.0_r09
+client_loop: send disconnect: Broken pipe
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 200,
+  "ok": 129,
+  "failed": 71,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791318319.947931,
+  "detected_ts": 1791318320.1484327,
+  "recovery_ts": 1791318334.0793264,
+  "service_outage_time": 7.1,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791318320.1484327,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791318342.093035
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf3_reg-up_cache1.0_r10
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 200,
+  "ok": 129,
+  "failed": 71,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791318366.5606782,
+  "detected_ts": 1791318366.7611408,
+  "recovery_ts": 1791318380.698366,
+  "service_outage_time": 7.1,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791318366.7611408,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791318388.6990483
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf5_reg-up_cache1.0_r01
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 633,
+  "ok": 49,
+  "failed": 584,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791318412.6413038,
+  "detected_ts": 1791318412.841833,
+  "recovery_ts": null,
+  "service_outage_time": 58.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791318412.841833,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf5_reg-up_cache1.0_r02
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 632,
+  "ok": 49,
+  "failed": 583,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791318553.7756753,
+  "detected_ts": 1791318553.9761772,
+  "recovery_ts": null,
+  "service_outage_time": 58.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791318553.9761772,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf5_reg-up_cache1.0_r03
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 633,
+  "ok": 49,
+  "failed": 584,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791318695.158334,
+  "detected_ts": 1791318695.3588767,
+  "recovery_ts": null,
+  "service_outage_time": 58.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791318695.3588767,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf5_reg-up_cache1.0_r04
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 632,
+  "ok": 49,
+  "failed": 583,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791318834.8348157,
+  "detected_ts": 1791318835.0352926,
+  "recovery_ts": null,
+  "service_outage_time": 58.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791318835.0352926,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf5_reg-up_cache1.0_r05
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 632,
+  "ok": 49,
+  "failed": 583,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791318974.4209008,
+  "detected_ts": 1791318974.621478,
+  "recovery_ts": null,
+  "service_outage_time": 58.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791318974.621478,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf5_reg-up_cache1.0_r06
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 633,
+  "ok": 49,
+  "failed": 584,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791319114.5216427,
+  "detected_ts": 1791319114.7221074,
+  "recovery_ts": null,
+  "service_outage_time": 58.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791319114.7221074,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf5_reg-up_cache1.0_r07
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 630,
+  "ok": 47,
+  "failed": 583,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791319254.818259,
+  "detected_ts": 1791319255.0187705,
+  "recovery_ts": null,
+  "service_outage_time": 58.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791319255.0187705,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf5_reg-up_cache1.0_r08
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 633,
+  "ok": 49,
+  "failed": 584,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791319393.7404518,
+  "detected_ts": 1791319393.9409814,
+  "recovery_ts": null,
+  "service_outage_time": 58.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791319393.9409814,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf5_reg-up_cache1.0_r09
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+client_loop: send disconnect: Broken pipe
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+Timeout, server 192.168.10.14 not responding.
+{
+  "total": 633,
+  "ok": 49,
+  "failed": 584,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791319534.6322532,
+  "detected_ts": 1791319534.8328362,
+  "recovery_ts": null,
+  "service_outage_time": 58.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791319534.8328362,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P2_large_cf5_reg-up_cache1.0_r10
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 636,
+  "ok": 49,
+  "failed": 587,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791319675.9012234,
+  "detected_ts": 1791319676.1017992,
+  "recovery_ts": null,
+  "service_outage_time": 58.7,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791319676.1017992,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf1_reg-up_cache1.0_r01
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 139,
+  "ok": 129,
+  "failed": 10,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791319845.5841775,
+  "detected_ts": 1791319845.7847612,
+  "recovery_ts": 1791319847.4900978,
+  "service_outage_time": 1.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791319845.7847612,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791319855.4971101
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf1_reg-up_cache1.0_r02
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 135,
+  "ok": 125,
+  "failed": 10,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791319878.033151,
+  "detected_ts": 1791319878.2337196,
+  "recovery_ts": 1791319879.9390285,
+  "service_outage_time": 1.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791319878.2337196,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791319887.9499924
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf1_reg-up_cache1.0_r03
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 140,
+  "ok": 130,
+  "failed": 10,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791319910.4823594,
+  "detected_ts": 1791319910.682928,
+  "recovery_ts": 1791319912.388555,
+  "service_outage_time": 1.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791319910.682928,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791319920.4902682
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf1_reg-up_cache1.0_r04
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 135,
+  "ok": 125,
+  "failed": 10,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791319943.033173,
+  "detected_ts": 1791319943.233783,
+  "recovery_ts": 1791319944.939375,
+  "service_outage_time": 1.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791319943.233783,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791319952.9469965
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf1_reg-up_cache1.0_r05
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 140,
+  "ok": 130,
+  "failed": 10,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791319975.4987965,
+  "detected_ts": 1791319975.6993027,
+  "recovery_ts": 1791319977.405402,
+  "service_outage_time": 1.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791319975.6993027,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791319985.5052495
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf1_reg-up_cache1.0_r06
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 139,
+  "ok": 129,
+  "failed": 10,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320005.7401853,
+  "detected_ts": 1791320005.940687,
+  "recovery_ts": 1791320007.6460953,
+  "service_outage_time": 1.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320005.940687,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791320015.6698196
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf1_reg-up_cache1.0_r07
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 139,
+  "ok": 129,
+  "failed": 10,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320038.006599,
+  "detected_ts": 1791320038.2071235,
+  "recovery_ts": 1791320039.9122663,
+  "service_outage_time": 1.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320038.2071235,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791320047.921912
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf1_reg-up_cache1.0_r08
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 140,
+  "ok": 130,
+  "failed": 10,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320070.4210293,
+  "detected_ts": 1791320070.621565,
+  "recovery_ts": 1791320072.3267524,
+  "service_outage_time": 1.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320070.621565,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791320080.423342
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf1_reg-up_cache1.0_r09
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 139,
+  "ok": 129,
+  "failed": 10,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320102.7782154,
+  "detected_ts": 1791320102.9787722,
+  "recovery_ts": 1791320104.6840742,
+  "service_outage_time": 1.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320102.9787722,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791320112.6969693
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf1_reg-up_cache1.0_r10
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 157,
+  "ok": 130,
+  "failed": 27,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320135.0375593,
+  "detected_ts": 1791320135.238025,
+  "recovery_ts": 1791320140.3503332,
+  "service_outage_time": 2.7,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320135.238025,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791320148.4484544
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf3_reg-up_cache1.0_r01
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.12:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.13:22 already exists, disabling multiplexing
+{
+  "total": 154,
+  "ok": 129,
+  "failed": 25,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320174.1405988,
+  "detected_ts": 1791320174.3410442,
+  "recovery_ts": 1791320179.0538514,
+  "service_outage_time": 2.5,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320174.3410442,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791320187.0803878
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf3_reg-up_cache1.0_r02
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 153,
+  "ok": 130,
+  "failed": 23,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320210.947317,
+  "detected_ts": 1791320211.1477985,
+  "recovery_ts": 1791320215.458505,
+  "service_outage_time": 2.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320211.1477985,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791320223.559441
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf3_reg-up_cache1.0_r03
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 152,
+  "ok": 129,
+  "failed": 23,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320246.944605,
+  "detected_ts": 1791320247.1451626,
+  "recovery_ts": 1791320251.4565701,
+  "service_outage_time": 2.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320247.1451626,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791320259.4933593
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf3_reg-up_cache1.0_r04
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 152,
+  "ok": 129,
+  "failed": 23,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320282.968836,
+  "detected_ts": 1791320283.1693544,
+  "recovery_ts": 1791320287.480492,
+  "service_outage_time": 2.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320283.1693544,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791320295.4961362
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf3_reg-up_cache1.0_r05
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 153,
+  "ok": 129,
+  "failed": 24,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320319.4191618,
+  "detected_ts": 1791320319.619693,
+  "recovery_ts": 1791320324.1314733,
+  "service_outage_time": 2.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320319.619693,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791320332.1513667
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf3_reg-up_cache1.0_r06
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 152,
+  "ok": 129,
+  "failed": 23,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320355.5361454,
+  "detected_ts": 1791320355.7365186,
+  "recovery_ts": 1791320360.0475504,
+  "service_outage_time": 2.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320355.7365186,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791320368.0509253
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf3_reg-up_cache1.0_r07
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 152,
+  "ok": 129,
+  "failed": 23,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320392.0750034,
+  "detected_ts": 1791320392.275492,
+  "recovery_ts": 1791320396.5875328,
+  "service_outage_time": 2.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320392.275492,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791320404.6001887
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf3_reg-up_cache1.0_r08
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 150,
+  "ok": 126,
+  "failed": 24,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320428.2514884,
+  "detected_ts": 1791320428.4519827,
+  "recovery_ts": 1791320432.9633613,
+  "service_outage_time": 2.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320428.4519827,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791320440.9731586
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf3_reg-up_cache1.0_r09
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 153,
+  "ok": 130,
+  "failed": 23,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320464.8136196,
+  "detected_ts": 1791320465.0141306,
+  "recovery_ts": 1791320469.3252406,
+  "service_outage_time": 2.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320465.0141306,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791320477.4257572
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf3_reg-up_cache1.0_r10
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+client_loop: send disconnect: Broken pipe
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+client_loop: send disconnect: Broken pipe
+{
+  "total": 152,
+  "ok": 129,
+  "failed": 23,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320500.8225024,
+  "detected_ts": 1791320501.0230317,
+  "recovery_ts": 1791320505.3332324,
+  "service_outage_time": 2.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320501.0230317,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791320513.3509045
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf5_reg-up_cache1.0_r01
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 632,
+  "ok": 49,
+  "failed": 583,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320536.66256,
+  "detected_ts": 1791320536.863026,
+  "recovery_ts": null,
+  "service_outage_time": 58.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320536.863026,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf5_reg-up_cache1.0_r02
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 633,
+  "ok": 49,
+  "failed": 584,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320676.0765374,
+  "detected_ts": 1791320676.2770267,
+  "recovery_ts": null,
+  "service_outage_time": 58.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320676.2770267,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf5_reg-up_cache1.0_r03
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 633,
+  "ok": 49,
+  "failed": 584,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320817.7156227,
+  "detected_ts": 1791320817.9161732,
+  "recovery_ts": null,
+  "service_outage_time": 58.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320817.9161732,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf5_reg-up_cache1.0_r04
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 635,
+  "ok": 49,
+  "failed": 586,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791320958.5914066,
+  "detected_ts": 1791320958.7919705,
+  "recovery_ts": null,
+  "service_outage_time": 58.6,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791320958.7919705,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf5_reg-up_cache1.0_r05
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 635,
+  "ok": 49,
+  "failed": 586,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791321100.2077959,
+  "detected_ts": 1791321100.4083507,
+  "recovery_ts": null,
+  "service_outage_time": 58.6,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791321100.4083507,
+      "after_consecutive": 2
+    }
+  ]
+}
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+  trial E8_domain_aware_P3_large_cf5_reg-up_cache1.0_r06
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 634,
+  "ok": 49,
+  "failed": 585,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791321239.8955965,
+  "detected_ts": 1791321240.0961354,
+  "recovery_ts": null,
+  "service_outage_time": 58.5,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791321240.0961354,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf5_reg-up_cache1.0_r07
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 633,
+  "ok": 49,
+  "failed": 584,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791321379.6015933,
+  "detected_ts": 1791321379.802125,
+  "recovery_ts": null,
+  "service_outage_time": 58.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791321379.802125,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf5_reg-up_cache1.0_r08
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 633,
+  "ok": 49,
+  "failed": 584,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791321521.0104582,
+  "detected_ts": 1791321521.2110035,
+  "recovery_ts": null,
+  "service_outage_time": 58.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791321521.2110035,
+      "after_consecutive": 2
+    }
+  ]
+}
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+  trial E8_domain_aware_P3_large_cf5_reg-up_cache1.0_r09
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 637,
+  "ok": 49,
+  "failed": 588,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791321662.9321043,
+  "detected_ts": 1791321663.1325173,
+  "recovery_ts": null,
+  "service_outage_time": 58.8,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791321663.1325173,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P3_large_cf5_reg-up_cache1.0_r10
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 637,
+  "ok": 49,
+  "failed": 588,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791321804.2388709,
+  "detected_ts": 1791321804.4394867,
+  "recovery_ts": null,
+  "service_outage_time": 58.8,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791321804.4394867,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf1_reg-up_cache1.0_r01
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 185,
+  "ok": 130,
+  "failed": 55,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791321945.9953666,
+  "detected_ts": 1791321946.195921,
+  "recovery_ts": 1791321956.9226334,
+  "service_outage_time": 5.5,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791321946.195921,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791321965.0192986
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf1_reg-up_cache1.0_r02
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 182,
+  "ok": 130,
+  "failed": 52,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791321987.5861864,
+  "detected_ts": 1791321987.7867515,
+  "recovery_ts": 1791321997.9100718,
+  "service_outage_time": 5.2,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791321987.7867515,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322006.0088167
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf1_reg-up_cache1.0_r03
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 185,
+  "ok": 130,
+  "failed": 55,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322028.7211967,
+  "detected_ts": 1791322028.921775,
+  "recovery_ts": 1791322039.6471422,
+  "service_outage_time": 5.5,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322028.921775,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322047.744807
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf1_reg-up_cache1.0_r04
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 184,
+  "ok": 130,
+  "failed": 54,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322070.4328911,
+  "detected_ts": 1791322070.6334026,
+  "recovery_ts": 1791322081.158706,
+  "service_outage_time": 5.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322070.6334026,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322089.2499256
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf1_reg-up_cache1.0_r05
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 184,
+  "ok": 130,
+  "failed": 54,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322112.0182598,
+  "detected_ts": 1791322112.2188017,
+  "recovery_ts": 1791322122.7445061,
+  "service_outage_time": 5.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322112.2188017,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322130.8442824
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf1_reg-up_cache1.0_r06
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 181,
+  "ok": 129,
+  "failed": 52,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322153.5782533,
+  "detected_ts": 1791322153.778787,
+  "recovery_ts": 1791322163.9022508,
+  "service_outage_time": 5.2,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322153.778787,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322171.997591
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf1_reg-up_cache1.0_r07
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 183,
+  "ok": 129,
+  "failed": 54,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322194.761652,
+  "detected_ts": 1791322194.9621427,
+  "recovery_ts": 1791322205.486863,
+  "service_outage_time": 5.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322194.9621427,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322213.4933424
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf1_reg-up_cache1.0_r08
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 181,
+  "ok": 127,
+  "failed": 54,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322236.3048844,
+  "detected_ts": 1791322236.5053592,
+  "recovery_ts": 1791322247.0303774,
+  "service_outage_time": 5.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322236.5053592,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322255.0324082
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf1_reg-up_cache1.0_r09
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 182,
+  "ok": 129,
+  "failed": 53,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322275.392516,
+  "detected_ts": 1791322275.593043,
+  "recovery_ts": 1791322285.9179852,
+  "service_outage_time": 5.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322275.593043,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322293.9261246
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf1_reg-up_cache1.0_r10
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 201,
+  "ok": 129,
+  "failed": 72,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322316.5881507,
+  "detected_ts": 1791322316.7886834,
+  "recovery_ts": 1791322330.9234889,
+  "service_outage_time": 7.2,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322316.7886834,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322338.926119
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf3_reg-up_cache1.0_r01
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.13:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.12:22 already exists, disabling multiplexing
+{
+  "total": 200,
+  "ok": 129,
+  "failed": 71,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322365.0027041,
+  "detected_ts": 1791322365.203262,
+  "recovery_ts": 1791322379.1353405,
+  "service_outage_time": 7.1,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322365.203262,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322387.1534646
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf3_reg-up_cache1.0_r02
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 199,
+  "ok": 129,
+  "failed": 70,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322411.1320372,
+  "detected_ts": 1791322411.3325543,
+  "recovery_ts": 1791322425.065661,
+  "service_outage_time": 7.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322411.3325543,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322433.090115
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf3_reg-up_cache1.0_r03
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 199,
+  "ok": 129,
+  "failed": 70,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322457.1015983,
+  "detected_ts": 1791322457.3021297,
+  "recovery_ts": 1791322471.0347862,
+  "service_outage_time": 7.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322457.3021297,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322479.0483332
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf3_reg-up_cache1.0_r04
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 199,
+  "ok": 129,
+  "failed": 70,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322502.96376,
+  "detected_ts": 1791322503.1642103,
+  "recovery_ts": 1791322516.8955753,
+  "service_outage_time": 7.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322503.1642103,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322524.9067252
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf3_reg-up_cache1.0_r05
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 197,
+  "ok": 129,
+  "failed": 68,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322548.6938496,
+  "detected_ts": 1791322548.8943715,
+  "recovery_ts": 1791322562.2253408,
+  "service_outage_time": 6.8,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322548.8943715,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322570.230405
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf3_reg-up_cache1.0_r06
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 199,
+  "ok": 129,
+  "failed": 70,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322594.1739964,
+  "detected_ts": 1791322594.3744526,
+  "recovery_ts": 1791322608.1091778,
+  "service_outage_time": 7.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322594.3744526,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322616.1212676
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf3_reg-up_cache1.0_r07
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 199,
+  "ok": 129,
+  "failed": 70,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322640.2901196,
+  "detected_ts": 1791322640.490656,
+  "recovery_ts": 1791322654.224368,
+  "service_outage_time": 7.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322640.490656,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322662.2293866
+    }
+  ]
+}
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+  trial E8_domain_aware_P4_large_cf3_reg-up_cache1.0_r08
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 199,
+  "ok": 129,
+  "failed": 70,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322686.027497,
+  "detected_ts": 1791322686.2280717,
+  "recovery_ts": 1791322699.96051,
+  "service_outage_time": 7.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322686.2280717,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322707.9613774
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf3_reg-up_cache1.0_r09
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 198,
+  "ok": 129,
+  "failed": 69,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322731.8524823,
+  "detected_ts": 1791322732.053019,
+  "recovery_ts": 1791322745.5845022,
+  "service_outage_time": 6.9,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322732.053019,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322753.5952623
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf3_reg-up_cache1.0_r10
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 199,
+  "ok": 129,
+  "failed": 70,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322777.4475307,
+  "detected_ts": 1791322777.6479957,
+  "recovery_ts": 1791322791.3790517,
+  "service_outage_time": 7.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322777.6479957,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322799.399126
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf5_reg-up_cache1.0_r01
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 204,
+  "ok": 129,
+  "failed": 75,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322823.3038363,
+  "detected_ts": 1791322823.504333,
+  "recovery_ts": 1791322838.240227,
+  "service_outage_time": 7.5,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322823.504333,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322846.2907615
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf5_reg-up_cache1.0_r02
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 207,
+  "ok": 129,
+  "failed": 78,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322871.1308606,
+  "detected_ts": 1791322871.3313513,
+  "recovery_ts": 1791322886.6658728,
+  "service_outage_time": 7.8,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322871.3313513,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322894.706398
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf5_reg-up_cache1.0_r03
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 203,
+  "ok": 129,
+  "failed": 74,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322921.224587,
+  "detected_ts": 1791322921.425117,
+  "recovery_ts": 1791322935.9605904,
+  "service_outage_time": 7.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322921.425117,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322943.9945338
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf5_reg-up_cache1.0_r04
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 202,
+  "ok": 129,
+  "failed": 73,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791322968.8975675,
+  "detected_ts": 1791322969.0981157,
+  "recovery_ts": 1791322983.4391499,
+  "service_outage_time": 7.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791322969.0981157,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791322991.468168
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf5_reg-up_cache1.0_r05
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 200,
+  "ok": 127,
+  "failed": 73,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323016.5202436,
+  "detected_ts": 1791323016.7207406,
+  "recovery_ts": 1791323031.0539749,
+  "service_outage_time": 7.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323016.7207406,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323039.091516
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf5_reg-up_cache1.0_r06
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 204,
+  "ok": 129,
+  "failed": 75,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323063.8473496,
+  "detected_ts": 1791323064.04792,
+  "recovery_ts": 1791323078.7802079,
+  "service_outage_time": 7.5,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323064.04792,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323086.8162947
+    }
+  ]
+}
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+    ! edge-vm-1 did not come back within 120s
+  trial E8_domain_aware_P4_large_cf5_reg-up_cache1.0_r07
+ssh: connect to host 192.168.10.11 port 22: Connection refused
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 182,
+  "ok": 80,
+  "failed": 102,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323216.8377812,
+  "detected_ts": 1791323217.0383153,
+  "recovery_ts": 1791323237.0311882,
+  "service_outage_time": 10.2,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323217.0383153,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323245.0721564
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf5_reg-up_cache1.0_r08
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 207,
+  "ok": 129,
+  "failed": 78,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323271.6663508,
+  "detected_ts": 1791323271.8669243,
+  "recovery_ts": 1791323287.2045393,
+  "service_outage_time": 7.8,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323271.8669243,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323295.2412105
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf5_reg-up_cache1.0_r09
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 210,
+  "ok": 129,
+  "failed": 81,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323321.967235,
+  "detected_ts": 1791323322.1677854,
+  "recovery_ts": 1791323338.1044066,
+  "service_outage_time": 8.1,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323322.1677854,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323346.1351244
+    }
+  ]
+}
+  trial E8_domain_aware_P4_large_cf5_reg-up_cache1.0_r10
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 213,
+  "ok": 129,
+  "failed": 84,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323372.367302,
+  "detected_ts": 1791323372.567847,
+  "recovery_ts": 1791323389.1106622,
+  "service_outage_time": 8.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323372.567847,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323397.178262
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf1_reg-up_cache1.0_r01
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 141,
+  "ok": 130,
+  "failed": 11,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323451.3059776,
+  "detected_ts": 1791323451.506509,
+  "recovery_ts": 1791323453.4121413,
+  "service_outage_time": 1.1,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323451.506509,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323461.5130866
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf1_reg-up_cache1.0_r02
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 136,
+  "ok": 126,
+  "failed": 10,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323484.214133,
+  "detected_ts": 1791323484.414582,
+  "recovery_ts": 1791323486.1197023,
+  "service_outage_time": 1.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323484.414582,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323494.217021
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf1_reg-up_cache1.0_r03
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 139,
+  "ok": 129,
+  "failed": 10,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323516.8017516,
+  "detected_ts": 1791323517.0022619,
+  "recovery_ts": 1791323518.70794,
+  "service_outage_time": 1.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323517.0022619,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323526.7166176
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf1_reg-up_cache1.0_r04
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 139,
+  "ok": 129,
+  "failed": 10,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323549.2574978,
+  "detected_ts": 1791323549.4580169,
+  "recovery_ts": 1791323551.163684,
+  "service_outage_time": 1.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323549.4580169,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323559.1704018
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf1_reg-up_cache1.0_r05
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 139,
+  "ok": 129,
+  "failed": 10,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323581.6369734,
+  "detected_ts": 1791323581.8374517,
+  "recovery_ts": 1791323583.5432446,
+  "service_outage_time": 1.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323581.8374517,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323591.553485
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf1_reg-up_cache1.0_r06
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 139,
+  "ok": 129,
+  "failed": 10,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323614.0024755,
+  "detected_ts": 1791323614.2029595,
+  "recovery_ts": 1791323615.908064,
+  "service_outage_time": 1.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323614.2029595,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323623.9177134
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf1_reg-up_cache1.0_r07
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 139,
+  "ok": 129,
+  "failed": 10,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323646.4725027,
+  "detected_ts": 1791323646.6730227,
+  "recovery_ts": 1791323648.3782952,
+  "service_outage_time": 1.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323646.6730227,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323656.3903208
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf1_reg-up_cache1.0_r08
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 139,
+  "ok": 129,
+  "failed": 10,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323678.9436376,
+  "detected_ts": 1791323679.1441543,
+  "recovery_ts": 1791323680.849091,
+  "service_outage_time": 1.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323679.1441543,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323688.850583
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf1_reg-up_cache1.0_r09
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 139,
+  "ok": 129,
+  "failed": 10,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323711.3721197,
+  "detected_ts": 1791323711.5726666,
+  "recovery_ts": 1791323713.2778065,
+  "service_outage_time": 1.0,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323711.5726666,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323721.2799332
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf1_reg-up_cache1.0_r10
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 157,
+  "ok": 130,
+  "failed": 27,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323743.9180593,
+  "detected_ts": 1791323744.1185954,
+  "recovery_ts": 1791323749.2316277,
+  "service_outage_time": 2.7,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323744.1185954,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323757.3301144
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf3_reg-up_cache1.0_r01
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.13:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.12:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 152,
+  "ok": 129,
+  "failed": 23,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323783.2890654,
+  "detected_ts": 1791323783.4895976,
+  "recovery_ts": 1791323787.800734,
+  "service_outage_time": 2.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323783.4895976,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323795.814056
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf3_reg-up_cache1.0_r02
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 153,
+  "ok": 129,
+  "failed": 24,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323819.3896012,
+  "detected_ts": 1791323819.5901535,
+  "recovery_ts": 1791323824.1014025,
+  "service_outage_time": 2.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323819.5901535,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323832.1133842
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf3_reg-up_cache1.0_r03
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 152,
+  "ok": 129,
+  "failed": 23,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323855.8520203,
+  "detected_ts": 1791323856.05257,
+  "recovery_ts": 1791323860.364564,
+  "service_outage_time": 2.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323856.05257,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323868.3707602
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf3_reg-up_cache1.0_r04
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 152,
+  "ok": 129,
+  "failed": 23,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323892.1040711,
+  "detected_ts": 1791323892.304603,
+  "recovery_ts": 1791323896.6154945,
+  "service_outage_time": 2.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323892.304603,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323904.6217804
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf3_reg-up_cache1.0_r05
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 152,
+  "ok": 129,
+  "failed": 23,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323928.009278,
+  "detected_ts": 1791323928.2098784,
+  "recovery_ts": 1791323932.5205956,
+  "service_outage_time": 2.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323928.2098784,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323940.5546112
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf3_reg-up_cache1.0_r06
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 153,
+  "ok": 129,
+  "failed": 24,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791323964.0498846,
+  "detected_ts": 1791323964.250438,
+  "recovery_ts": 1791323968.762837,
+  "service_outage_time": 2.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791323964.250438,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791323976.7915955
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf3_reg-up_cache1.0_r07
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 152,
+  "ok": 129,
+  "failed": 23,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791324000.3527536,
+  "detected_ts": 1791324000.5533433,
+  "recovery_ts": 1791324004.8651245,
+  "service_outage_time": 2.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791324000.5533433,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791324012.8854904
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf3_reg-up_cache1.0_r08
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 152,
+  "ok": 129,
+  "failed": 23,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791324036.3179357,
+  "detected_ts": 1791324036.518409,
+  "recovery_ts": 1791324040.829878,
+  "service_outage_time": 2.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791324036.518409,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791324048.8431582
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf3_reg-up_cache1.0_r09
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+{
+  "total": 153,
+  "ok": 129,
+  "failed": 24,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791324072.720895,
+  "detected_ts": 1791324072.9214015,
+  "recovery_ts": 1791324077.4333582,
+  "service_outage_time": 2.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791324072.9214015,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791324085.4455583
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf3_reg-up_cache1.0_r10
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+{
+  "total": 152,
+  "ok": 129,
+  "failed": 23,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791324109.034329,
+  "detected_ts": 1791324109.2348971,
+  "recovery_ts": 1791324113.5455186,
+  "service_outage_time": 2.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791324109.2348971,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791324121.5500157
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf5_reg-up_cache1.0_r01
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.14:22 already exists, disabling multiplexing
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 213,
+  "ok": 129,
+  "failed": 84,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791324145.178093,
+  "detected_ts": 1791324145.378644,
+  "recovery_ts": 1791324161.9184456,
+  "service_outage_time": 8.4,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791324145.378644,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791324169.965517
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf5_reg-up_cache1.0_r02
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 256,
+  "ok": 128,
+  "failed": 128,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791324198.0220485,
+  "detected_ts": 1791324198.222616,
+  "recovery_ts": 1791324223.5969405,
+  "service_outage_time": 12.8,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791324198.222616,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791324231.649949
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf5_reg-up_cache1.0_r03
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 240,
+  "ok": 128,
+  "failed": 112,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791324264.440826,
+  "detected_ts": 1791324264.6413412,
+  "recovery_ts": 1791324286.8041122,
+  "service_outage_time": 11.2,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791324264.6413412,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791324294.8525836
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf5_reg-up_cache1.0_r04
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 215,
+  "ok": 129,
+  "failed": 86,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791324323.8542566,
+  "detected_ts": 1791324324.0547972,
+  "recovery_ts": 1791324340.995594,
+  "service_outage_time": 8.6,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791324324.0547972,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791324349.027548
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf5_reg-up_cache1.0_r05
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 635,
+  "ok": 49,
+  "failed": 586,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791324375.2433596,
+  "detected_ts": 1791324375.4438648,
+  "recovery_ts": null,
+  "service_outage_time": 58.6,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791324375.4438648,
+      "after_consecutive": 2
+    }
+  ]
+}
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+client_loop: send disconnect: Broken pipe
+  trial E8_domain_aware_P5_large_cf5_reg-up_cache1.0_r06
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 250,
+  "ok": 128,
+  "failed": 122,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791324535.5981367,
+  "detected_ts": 1791324535.7986562,
+  "recovery_ts": 1791324559.9590924,
+  "service_outage_time": 12.2,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791324535.7986562,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791324568.0033872
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf5_reg-up_cache1.0_r07
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 302,
+  "ok": 129,
+  "failed": 173,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791324596.2976692,
+  "detected_ts": 1791324596.4982183,
+  "recovery_ts": 1791324630.8892548,
+  "service_outage_time": 17.3,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791324596.4982183,
+      "after_consecutive": 2
+    },
+    {
+      "event": "early_stop_after_recovery",
+      "ts": 1791324638.9437215
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf5_reg-up_cache1.0_r08
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /tmp/cc-cm-testbed@192.168.10.16:22 already exists, disabling multiplexing
+{
+  "total": 635,
+  "ok": 49,
+  "failed": 586,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791324666.2541583,
+  "detected_ts": 1791324666.4546835,
+  "recovery_ts": null,
+  "service_outage_time": 58.6,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791324666.4546835,
+      "after_consecutive": 2
+    }
+  ]
+}
+    ! edge-vm-1 did not come back within 120s
+  trial E8_domain_aware_P5_large_cf5_reg-up_cache1.0_r09
+ssh: connect to host 192.168.10.11 port 22: Connection refused
+{
+  "total": 618,
+  "ok": 0,
+  "failed": 618,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791324910.3793123,
+  "detected_ts": 1791324910.5797908,
+  "recovery_ts": null,
+  "service_outage_time": 61.8,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791324910.5797908,
+      "after_consecutive": 2
+    }
+  ]
+}
+  trial E8_domain_aware_P5_large_cf5_reg-up_cache1.0_r10
+{
+  "total": 636,
+  "ok": 48,
+  "failed": 588,
+  "request_rate_hz": 10.0,
+  "interval_s": 0.1,
+  "consecutive_fail_threshold": 2,
+  "first_failure_ts": 1791325056.2424614,
+  "detected_ts": 1791325056.4429982,
+  "recovery_ts": null,
+  "service_outage_time": 58.8,
+  "events": [
+    {
+      "event": "failure_detected",
+      "ts": 1791325056.4429982,
+      "after_consecutive": 2
+    }
+  ]
+}
+=== [2026-10-06T22:19:59] DONE E8_domain_aware rc=0 -> parsing ===
+parsed 120 trials from /mnt/ludus_directorium/ha_docker/results/raw/E8_domain_aware (I-COA T_SLA=30.0s)
+  wrote /mnt/ludus_directorium/ha_docker/results/processed/E8_domain_aware.csv (120 rows)
+  wrote /mnt/ludus_directorium/ha_docker/results/processed/E8_domain_aware_summary.csv (12 rows)
+=== [2026-10-06T22:19:59] E8_COMPLETE ===

@@ -1,0 +1,7 @@
+{
+  "model": "v1 P5 CF1",
+  "mercury_cdf_30": 0.966150473,
+  "ctmc_cdf_30": 0.9661504289233206,
+  "absolute_error": 4.407667941741522e-08,
+  "passed": true
+}

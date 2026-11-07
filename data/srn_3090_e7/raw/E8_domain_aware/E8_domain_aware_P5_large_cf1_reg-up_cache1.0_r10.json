@@ -1,0 +1,40 @@
+{
+  "trial_id": "E8_domain_aware_P5_large_cf1_reg-up_cache1.0_r10",
+  "policy": "P5",
+  "experiment": "E8_domain_aware",
+  "params": {
+    "image_class": "large",
+    "failed_node": "edge-vm-1",
+    "correlated_failure_size": 1,
+    "registry_state": "up",
+    "cache_hit_ratio": 1.0,
+    "controller": "domain-aware"
+  },
+  "timestamps": {
+    "T_failure_injected": 1791323743.7215135,
+    "T_failure_detected": 1791323744.1185954,
+    "T_recovery_started": 1791323747.697053,
+    "T_container_create_started": 1791323747.6970599,
+    "T_container_started": 1791323748.521709,
+    "T_health_check_success": 1791323748.640044,
+    "T_service_restored": 1791323751.0938778,
+    "T_trial_end": 1791323751.0938818
+  },
+  "action": {
+    "kind": "start_cached",
+    "target": "edge-vm-2",
+    "source": "local",
+    "reason": "P5: cached image available, start now",
+    "notes": []
+  },
+  "outcome": "restored",
+  "notes": [],
+  "derived": {
+    "detection_time": 0.3970818519592285,
+    "pull_time": null,
+    "container_start_time": 0.8246490955352783,
+    "health_check_time": 0.11833500862121582,
+    "cold_start_time": 0.11833500862121582,
+    "recovery_time": 7.372364282608032
+  }
+}

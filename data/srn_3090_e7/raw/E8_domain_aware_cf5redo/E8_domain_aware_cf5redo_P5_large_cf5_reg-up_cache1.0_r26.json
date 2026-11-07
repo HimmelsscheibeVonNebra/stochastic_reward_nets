@@ -1,0 +1,43 @@
+{
+  "trial_id": "E8_domain_aware_cf5redo_P5_large_cf5_reg-up_cache1.0_r26",
+  "policy": "P5",
+  "experiment": "E8_domain_aware_cf5redo",
+  "params": {
+    "image_class": "large",
+    "failed_node": "edge-vm-1",
+    "correlated_failure_size": 5,
+    "registry_state": "up",
+    "cache_hit_ratio": 1.0,
+    "controller": "domain-aware",
+    "nodes_down": true
+  },
+  "timestamps": {
+    "T_failure_injected": 1791415397.3218257,
+    "T_failure_detected": 1791415397.7260706,
+    "T_recovery_started": 1791415400.1063328,
+    "T_image_pull_started": 1791415400.106337,
+    "T_image_pull_finished": 1791415410.2693567,
+    "T_container_create_started": 1791415410.2693608,
+    "T_container_started": 1791415411.1795242,
+    "T_health_check_success": 1791415411.295787,
+    "T_service_restored": 1791415413.7475736,
+    "T_trial_end": 1791415413.7475772
+  },
+  "action": {
+    "kind": "pull_and_start",
+    "target": "edge-vm-6",
+    "source": "mirror",
+    "reason": "P5: pull from mirror",
+    "notes": []
+  },
+  "outcome": "restored",
+  "notes": [],
+  "derived": {
+    "detection_time": 0.40424489974975586,
+    "pull_time": 10.16301965713501,
+    "container_start_time": 0.910163402557373,
+    "health_check_time": 0.11626291275024414,
+    "cold_start_time": 0.11626291275024414,
+    "recovery_time": 16.425747871398926
+  }
+}

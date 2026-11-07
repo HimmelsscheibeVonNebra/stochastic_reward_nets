@@ -1,0 +1,42 @@
+{
+  "trial_id": "E8_domain_aware_P4_large_cf3_reg-up_cache1.0_r06",
+  "policy": "P4",
+  "experiment": "E8_domain_aware",
+  "params": {
+    "image_class": "large",
+    "failed_node": "edge-vm-1",
+    "correlated_failure_size": 3,
+    "registry_state": "up",
+    "cache_hit_ratio": 1.0,
+    "controller": "domain-aware"
+  },
+  "timestamps": {
+    "T_failure_injected": 1791322593.9656694,
+    "T_failure_detected": 1791322594.3744526,
+    "T_recovery_started": 1791322597.0881236,
+    "T_image_pull_started": 1791322597.088129,
+    "T_image_pull_finished": 1791322606.4725425,
+    "T_container_create_started": 1791322606.4725466,
+    "T_container_started": 1791322607.3989022,
+    "T_health_check_success": 1791322607.517151,
+    "T_service_restored": 1791322609.976137,
+    "T_trial_end": 1791322609.9761407
+  },
+  "action": {
+    "kind": "pull_and_start",
+    "target": "edge-vm-4",
+    "source": "primary",
+    "reason": "P4: pull from primary (mirror fallback)",
+    "notes": []
+  },
+  "outcome": "restored",
+  "notes": [],
+  "derived": {
+    "detection_time": 0.4087831974029541,
+    "pull_time": 9.384413480758667,
+    "container_start_time": 0.9263556003570557,
+    "health_check_time": 0.11824893951416016,
+    "cold_start_time": 0.11824893951416016,
+    "recovery_time": 16.010467529296875
+  }
+}

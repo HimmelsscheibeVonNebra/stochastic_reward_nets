@@ -1,0 +1,9 @@
+{
+  "trials_per_case": 50000,
+  "cases": 41,
+  "seed": 20260912,
+  "max_absolute_error": 0.0027157734741862782,
+  "max_standardized_error": 2.038614396916142,
+  "all_checks_passed": true,
+  "seconds": 41.287100076675415
+}

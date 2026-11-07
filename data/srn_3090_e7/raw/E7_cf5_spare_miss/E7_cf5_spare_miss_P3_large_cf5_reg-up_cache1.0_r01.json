@@ -1,0 +1,36 @@
+{
+  "trial_id": "E7_cf5_spare_miss_P3_large_cf5_reg-up_cache1.0_r01",
+  "policy": "P3",
+  "experiment": "E7_cf5_spare_miss",
+  "params": {
+    "image_class": "large",
+    "failed_node": "edge-vm-1",
+    "correlated_failure_size": 5,
+    "registry_state": "up",
+    "cache_hit_ratio": 1.0
+  },
+  "timestamps": {
+    "T_failure_injected": 1791306571.8887331,
+    "T_failure_detected": 1791306572.2965002,
+    "T_trial_end": 1791306578.0923645
+  },
+  "action": {
+    "kind": "degraded",
+    "target": null,
+    "source": null,
+    "reason": "P3: no backup with cached image (cache miss)",
+    "notes": []
+  },
+  "outcome": "degraded",
+  "notes": [
+    "P3: no backup with cached image (cache miss)"
+  ],
+  "derived": {
+    "detection_time": 0.40776705741882324,
+    "pull_time": null,
+    "container_start_time": null,
+    "health_check_time": null,
+    "cold_start_time": null,
+    "recovery_time": null
+  }
+}

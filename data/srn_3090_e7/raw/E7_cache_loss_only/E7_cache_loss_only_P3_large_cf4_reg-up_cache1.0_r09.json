@@ -1,0 +1,36 @@
+{
+  "trial_id": "E7_cache_loss_only_P3_large_cf4_reg-up_cache1.0_r09",
+  "policy": "P3",
+  "experiment": "E7_cache_loss_only",
+  "params": {
+    "image_class": "large",
+    "failed_node": "edge-vm-1",
+    "correlated_failure_size": 4,
+    "registry_state": "up",
+    "cache_hit_ratio": 1.0
+  },
+  "timestamps": {
+    "T_failure_injected": 1791300625.710551,
+    "T_failure_detected": 1791300626.0709276,
+    "T_trial_end": 1791300628.4263263
+  },
+  "action": {
+    "kind": "degraded",
+    "target": null,
+    "source": null,
+    "reason": "P3: no backup with cached image (cache miss)",
+    "notes": []
+  },
+  "outcome": "degraded",
+  "notes": [
+    "P3: no backup with cached image (cache miss)"
+  ],
+  "derived": {
+    "detection_time": 0.36037659645080566,
+    "pull_time": null,
+    "container_start_time": null,
+    "health_check_time": null,
+    "cold_start_time": null,
+    "recovery_time": null
+  }
+}
