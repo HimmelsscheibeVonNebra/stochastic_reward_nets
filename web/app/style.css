@@ -91,3 +91,13 @@ footer {
 footer code { background: var(--tint); padding: 1px 5px; border-radius: 4px; }
 a { color: var(--primary); }
 @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+
+/* 후속 도구(sr-n studio) 안내 배너 */
+.successor-banner {
+  background: #e8f5ee;
+  border-bottom: 1px solid #bfe3cf;
+  padding: 10px 22px;
+  font-size: 13.5px;
+  color: #14532d;
+}
+.successor-banner a { color: #0f4c5c; font-weight: 700; }
