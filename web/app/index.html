@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mercury 웹 실행기 — SRN 실습</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="dot"></span>
+    <h1>Mercury 웹 실행기</h1>
+    <span class="sub">SRN·Mercury 확률적 모델링 실습 · 브라우저에서 바로 실행</span>
+  </div>
+  <div id="runtime-status" class="status idle">런타임 미초기화</div>
+</header>
+
+<main>
+  <section class="pane left">
+    <div class="pane-head">
+      <label for="preset">1회차 예제</label>
+      <select id="preset"></select>
+      <button id="btn-load" class="ghost">불러오기</button>
+    </div>
+    <div class="pane-head">
+      <label for="editor">모델 (.mry)</label>
+      <span class="hint">Mercury CLI 문법 — place / timedTransition / metric / for 루프</span>
+    </div>
+    <textarea id="editor" spellcheck="false"></textarea>
+    <div class="run-row">
+      <button id="btn-run" class="primary" disabled>실행</button>
+      <span id="run-status" class="hint"></span>
+    </div>
+    <div class="pane-head"><label>출력 (stdout)</label></div>
+    <pre id="output" class="output">여기에 Mercury 실행 출력이 표시됩니다.</pre>
+  </section>
+
+  <section class="pane right">
+    <div class="pane-head">
+      <label>결과 그래프 — RESULT 라인을 시계열로</label>
+      <button id="btn-asis" class="ghost" hidden>표로 보기</button>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="chart" width="640" height="360"></canvas>
+      <div id="chart-empty" class="empty">실행 결과의 RESULT 줄이 여기에 그려집니다.</div>
+    </div>
+    <table id="result-table" class="results" hidden>
+      <thead><tr><th>계열</th><th>시간</th><th>값</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="pane-head">
+      <label>미니 Token Game — 장비 한 대</label>
+      <span class="hint">초록 전이를 클릭해 발화시켜 보세요</span>
+    </div>
+    <div id="tokengame" class="tokengame">
+      <svg id="pn-svg" viewBox="0 0 460 210" aria-label="장비 한 대 Petri net"></svg>
+      <div class="tg-side">
+        <div>현재 marking <b id="tg-marking">M = (1, 0)</b></div>
+        <div>토큰 합 #Up+#Down <b id="tg-sum">1</b></div>
+        <ol id="tg-log"></ol>
+        <button id="tg-reset" class="ghost">초기화</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Mercury 6.2(동봉 JAR)를 <a href="https://cheerpj.com" target="_blank" rel="noopener">CheerpJ</a>로 브라우저에서 실행합니다.
+  최초 로드 시 런타임과 JAR(약 90MB)을 내려받습니다(이후 캐시).
+  수업 패키지: <code>mercury-srn</code> · CLI 워크플로와 동일한 결과.
+</footer>
+
+<script src="presets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

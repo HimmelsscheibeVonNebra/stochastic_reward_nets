@@ -13,3 +13,6 @@ src/srn_model/tools/Mercury6.2-no-jre.zip
 
 # 강의 중 생성물
 work/
+
+# 웹 실행기 로컬 조립물(Actions에서 재생성)
+web/site/

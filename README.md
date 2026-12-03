@@ -31,6 +31,7 @@ python3 -m venv .venv
 - `data/`: 모델 실행·실측 비교에 필요한 보정 데이터 및 E7/E8 원시 기록.
 - `lectures/`: 회차별 강의 실습 패키지. 1회차 `lectures/lecture01/`은 장비 한 대 Petri net 모델(`models/`), 원커맨드 실행기 `run_sample.py`(기준값 자동 검증), 실행 기록(`results/`), 슬라이드 빌드 스크립트(`deck/`)로 구성한다.
 - `slides/`: 회차별 슬라이드 덱 산출물(1회차 `lecture01_first_petri_net.pptx` 및 대조용 PDF).
+- `web/`: Java 설치 없이 브라우저에서 Mercury 6.2 CLI를 실행하는 CheerpJ 기반 웹 실행기(`app/`, `runner/`, `assemble.sh`, `serve.py`, GitHub Pages 워크플로우). 자세한 사용법은 [web/README.md](web/README.md)를 참조한다.
 - `SYLLABUS.md`: 목표, 8회 수업 구성, 평가 및 운영안.
 - `LABS.md`: 회차별 실습 절차와 제출 기준.
 - `docs/PROVENANCE.json`: 복사 출처와 파일별 SHA-256. 논문 저장소와 연결된 심볼릭 링크 없이 복사했다.
