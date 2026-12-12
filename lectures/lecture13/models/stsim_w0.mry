@@ -1,0 +1,13 @@
+SPN Single {
+ place Up(tokens=0);
+ place Down(tokens=1);
+ timedTransition Fail(inputs=[Up], outputs=[Down], delay=100);
+ timedTransition Repair(inputs=[Down], outputs=[Up], delay=10);
+ metric exact = stationaryAnalysis(method="direct", expression="P{#Up=1}");
+ metric sim = stationarySimulation(parameters=(warmup=0,confidenceLevel=0.95,maxRelativeError=0.005,minFiringTransitions=100,maxTimeMilliseconds=60000), expression="P{#Up=1}");
+}
+main {
+ e = solve(Single,exact);
+ s = solve(Single,sim);
+ println("RESULT,w0,0,"..e..","..s);
+}

@@ -1,0 +1,13 @@
+SPN NoRep {
+ place Up(tokens=1);
+ place Down(tokens=0);
+ timedTransition Fail(inputs=[Up], outputs=[Down], delay=100);
+ metric surv = transientAnalysis(time=evalTime, expression="P{#Up=1}");
+}
+evalTime=50.0;
+main {
+ for evalTime in [50.0,100.0,150.0,200.0,300.0,400.0] {
+  s = solve(NoRep,surv);
+  println("RESULT,norep,"..evalTime..","..s);
+ }
+}

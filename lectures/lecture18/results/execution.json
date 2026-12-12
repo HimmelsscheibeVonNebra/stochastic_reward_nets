@@ -1,0 +1,44 @@
+{
+  "java": "/home/mgkyung/lectures/mercury-srn/src/srn_model/tools/extracted/java8-linux/zulu8.98.0.111-ca-jdk8.0.512-linux_x64/bin/java",
+  "java_version": "openjdk version \"1.8.0_512\"\nOpenJDK Runtime Environment (Zulu 8.98.0.111-CA-linux64) (build 1.8.0_512-b09)\nOpenJDK 64-Bit Server VM (Zulu 8.98.0.111-CA-linux64) (build 25.512-b09, mixed mode)",
+  "jar": "/home/mgkyung/lectures/mercury-srn/src/srn_model/tools/extracted/environment/Mercury6.2.jar",
+  "jar_sha256": "c70adbdcfe3c947161a4d59fe714a47125dd817692dc7e22313118f3d871d3c9",
+  "commands": [
+    [
+      "/home/mgkyung/lectures/mercury-srn/src/srn_model/tools/extracted/java8-linux/zulu8.98.0.111-ca-jdk8.0.512-linux_x64/bin/java",
+      "-Djava.awt.headless=true",
+      "-Xmx2048m",
+      "-jar",
+      "/home/mgkyung/lectures/mercury-srn/src/srn_model/tools/extracted/environment/Mercury6.2.jar",
+      "-cli",
+      "/home/mgkyung/lectures/mercury-srn/lectures/lecture18/models/mm11.mry"
+    ],
+    [
+      "/home/mgkyung/lectures/mercury-srn/src/srn_model/tools/extracted/java8-linux/zulu8.98.0.111-ca-jdk8.0.512-linux_x64/bin/java",
+      "-Djava.awt.headless=true",
+      "-Xmx2048m",
+      "-jar",
+      "/home/mgkyung/lectures/mercury-srn/src/srn_model/tools/extracted/environment/Mercury6.2.jar",
+      "-cli",
+      "/home/mgkyung/lectures/mercury-srn/lectures/lecture18/models/mm12.mry"
+    ],
+    [
+      "/home/mgkyung/lectures/mercury-srn/src/srn_model/tools/extracted/java8-linux/zulu8.98.0.111-ca-jdk8.0.512-linux_x64/bin/java",
+      "-Djava.awt.headless=true",
+      "-Xmx2048m",
+      "-jar",
+      "/home/mgkyung/lectures/mercury-srn/src/srn_model/tools/extracted/environment/Mercury6.2.jar",
+      "-cli",
+      "/home/mgkyung/lectures/mercury-srn/lectures/lecture18/models/mm13.mry"
+    ],
+    [
+      "/home/mgkyung/lectures/mercury-srn/src/srn_model/tools/extracted/java8-linux/zulu8.98.0.111-ca-jdk8.0.512-linux_x64/bin/java",
+      "-Djava.awt.headless=true",
+      "-Xmx2048m",
+      "-jar",
+      "/home/mgkyung/lectures/mercury-srn/src/srn_model/tools/extracted/environment/Mercury6.2.jar",
+      "-cli",
+      "/home/mgkyung/lectures/mercury-srn/lectures/lecture18/models/mm14.mry"
+    ]
+  ]
+}

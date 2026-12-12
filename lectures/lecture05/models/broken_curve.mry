@@ -1,0 +1,15 @@
+SPN BrokenC {
+ place Up(tokens=2);
+ place Down(tokens=0);
+ place Repairman(tokens=1);
+ timedTransition Fail(inputs=[Up], outputs=[Down], delay=100, serverType="InfiniteServer");
+ timedTransition Repair(inputs=[Down,Repairman], outputs=[Up], delay=10, serverType="InfiniteServer");
+ metric up1 = transientAnalysis(time=evalTime, expression="P{#Up>0}");
+}
+evalTime=50.0;
+main {
+ for evalTime in [50.0,100.0,200.0,400.0,600.0,800.0,1000.0,1500.0,2000.0] {
+  up1 = solve(BrokenC,up1);
+  println("RESULT,brokenc,"..evalTime..","..up1);
+ }
+}

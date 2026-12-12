@@ -1,0 +1,13 @@
+SPN ExpR {
+ place Down(tokens=1);
+ place Done(tokens=0);
+ timedTransition R(inputs=[Down], outputs=[Done], delay=10);
+ metric cdf = transientAnalysis(time=evalTime, expression="P{#Done=1}");
+}
+evalTime=5.0;
+main {
+ for evalTime in [5.0,10.0,20.0,40.0] {
+  c = solve(ExpR,cdf);
+  println("RESULT,expr,"..evalTime..","..c);
+ }
+}

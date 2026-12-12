@@ -1,0 +1,17 @@
+SPN RaceC {
+ place Working(tokens=1);
+ place Down1(tokens=0);
+ place Down2(tokens=0);
+ timedTransition Fail1(inputs=[Working], outputs=[Down1], delay=100);
+ timedTransition Fail2(inputs=[Working], outputs=[Down2], delay=50);
+ metric p1 = transientAnalysis(time=evalTime, expression="P{#Down1=1}");
+ metric p2 = transientAnalysis(time=evalTime, expression="P{#Down2=1}");
+}
+evalTime=0.0;
+main {
+ for evalTime in [0.0,5.0,10.0,15.0,20.0,25.0,30.0,35.0,40.0,45.0,50.0,60.0,70.0,80.0,90.0,100.0,120.0,140.0,160.0,180.0,200.0,250.0] {
+  p1 = solve(RaceC,p1);
+  p2 = solve(RaceC,p2);
+  println("RESULT,racec,"..evalTime..","..p1..","..p2);
+ }
+}

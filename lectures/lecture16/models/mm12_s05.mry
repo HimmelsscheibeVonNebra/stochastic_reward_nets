@@ -1,0 +1,18 @@
+SPN MM12 {
+ place buffer;
+ place free(tokens=2);
+ place generated;
+ immediateTransition enter(inputs=[generated,free], outputs=[buffer]);
+ immediateTransition loss(inputs=[generated], inhibitors=[free]);
+ timedTransition generate(outputs=[generated], delay=1.25);
+ timedTransition service(inputs=[buffer], outputs=[free], delay=0.5);
+ metric full = stationaryAnalysis(method="direct", expression="P{#buffer=2}");
+ metric nq = stationaryAnalysis(method="direct", expression="E{#buffer}");
+ metric busy = stationaryAnalysis(method="direct", expression="P{#buffer>0}");
+}
+main {
+ f = solve(MM12,full);
+ n = solve(MM12,nq);
+ b = solve(MM12,busy);
+ println("RESULT,mm12s05,0,"..f..","..n..","..b);
+}

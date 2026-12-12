@@ -1,0 +1,20 @@
+SPN Shared2 {
+ place Up(tokens=2);
+ place Down(tokens=0);
+ place Repairman(tokens=1);
+ timedTransition Fail(inputs=[Up], outputs=[Down], delay=100, serverType="InfiniteServer");
+ timedTransition Repair(inputs=[Down,Repairman], outputs=[Up,Repairman], delay=10, serverType="InfiniteServer");
+ metric up1 = stationaryAnalysis(method="direct", expression="P{#Up>0}");
+ metric eup = stationaryAnalysis(method="direct", expression="E{#Up}");
+ metric p2 = stationaryAnalysis(method="direct", expression="P{#Up=2}");
+ metric p1 = stationaryAnalysis(method="direct", expression="P{#Up=1}");
+ metric p0 = stationaryAnalysis(method="direct", expression="P{#Up=0}");
+}
+main {
+ up1 = solve(Shared2,up1);
+ eup = solve(Shared2,eup);
+ p2 = solve(Shared2,p2);
+ p1 = solve(Shared2,p1);
+ p0 = solve(Shared2,p0);
+ println("RESULT,r1,0,"..up1..","..eup..","..p2..","..p1..","..p0);
+}

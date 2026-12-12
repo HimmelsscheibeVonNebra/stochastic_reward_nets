@@ -80,8 +80,9 @@ def bullets(slide, x, y, w, h, items, size=15, gap=8, color=TEXT, dot=PRIMARY, l
     return box
 
 # ---------- 헤더/푸터/칩 ----------
-SEC = {"A": "도입", "B": "개념", "C": "설계", "D": "Mercury 모델 만들기",
-       "E": "Token Game", "F": "실행과 결과", "G": "마무리"}
+SEC = {"A": "도입", "B": "SRN이란 무엇인가", "C": "Petri net 기초", "D": "설계",
+       "E": "Mercury 모델 만들기", "F": "Token Game", "G": "실행과 결과", "H": "마무리"}
+TOTAL = 55
 
 def header(slide, n, sec, title, sub=None):
     tx(slide, 0.55, 0.34, 9.5, 0.3, "SRN · MERCURY 실습 — 1회차 · 첫 Petri net",
@@ -89,7 +90,7 @@ def header(slide, n, sec, title, sub=None):
     tx(slide, 0.55, 0.62, 10.8, 0.62, title, size=27, bold=True, color=INK)
     if sub:
         tx(slide, 0.55, 1.24, 11.2, 0.3, sub, size=13, color=MUTED)
-    tx(slide, 11.3, 0.38, 1.5, 0.28, f"{n:02d} / 50", size=11, bold=True, color=MUTED,
+    tx(slide, 11.3, 0.38, 1.5, 0.28, f"{n:02d} / {TOTAL}", size=11, bold=True, color=MUTED,
        align=PP_ALIGN.RIGHT)
     tx(slide, 10.0, 0.66, 2.8, 0.26, SEC[sec], size=11, color=MUTED, align=PP_ALIGN.RIGHT)
 

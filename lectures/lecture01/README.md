@@ -21,7 +21,7 @@ Java 위치가 다르면 `MERCURY_JAVA=/path/to/java8/bin/java python3 run_sampl
 |---|---|
 | `models/single_machine_up_start.mry` | 장비 한 대, 작동 시작 M0=(1,0), 시점 1–200h |
 | `models/single_machine_down_start.mry` | 같은 모델, 고장 시작 M1=(0,1) |
-| `models/curve_up.mry` / `curve_down.mry` | 그래프용 0–60h 1h 간격(슬라이드 47장) |
+| `models/curve_up.mry` / `curve_down.mry` | 그래프용 0–60h 1h 간격(슬라이드 52장) |
 | `results/` | 실제 stdout/stderr 원본 + `execution.json`(명령·JAR 해시·Java 버전) |
 | `deck/` | 슬라이드 덱 빌드 스크립트와 매뉴얼 추출 그림 |
 
@@ -54,10 +54,16 @@ cd deck
 python3 build_deck.py        # -> ../../slides/lecture01_first_petri_net.pptx
 ```
 
-`deck_lib.py`(공통 레이아웃·Petri net 모식도), `slides_a.py`(1–25장),
-`slides_b.py`(26–50장). `deck/figs/`의 Mercury 화면은 동봉 공식 매뉴얼
+`deck_lib.py`(공통 레이아웃·Petri net 모식도), `slides_a.py`(1–30장),
+`slides_b.py`(31–55장). 섹션 구성은 A 도입(1–5), **B SRN이란 무엇인가(6–10,
+왜 확률 모델인가·Petri net 유래·PN→SPN→SRN 계보·보상·과정 로드맵)**,
+C Petri net 기초(11–19), D 설계(20–28), E Mercury 모델 만들기(29–41),
+F Token Game(42–48), G 실행과 결과(49–53), H 마무리(54–55)다.
+`deck/figs/`의 Mercury 화면은 동봉 공식 매뉴얼
 (`src/srn_model/tools/extracted/distribution/Mercury6.2-no-jre/Manual_Mercury_6_2.pdf`)에서
 추출한 Figure 6, 11, 41, 44, 49, 53, 94, 98, 99다.
+10장의 연구 사례 그림은 패키지 내 연구 자산
+`src/srn_model/mercury/recovery_srn.png`를 사용했다.
 
 ## 비고
 

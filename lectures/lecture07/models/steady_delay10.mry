@@ -1,0 +1,13 @@
+SPN S10 {
+ place Up(tokens=1);
+ place Down(tokens=0);
+ timedTransition Fail(inputs=[Up], outputs=[Down], delay=100);
+ timedTransition Repair(inputs=[Down], outputs=[Up], delay=10);
+ metric availD = stationaryAnalysis(method="direct", expression="P{#Up=1}");
+ metric availI = stationaryAnalysis(method="iterative", expression="P{#Up=1}");
+}
+main {
+ d = solve(S10,availD);
+ i = solve(S10,availI);
+ println("RESULT,s10,0,"..d..","..i);
+}

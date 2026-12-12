@@ -18,9 +18,9 @@ python3 -m venv .venv
 
 ### Java와 Mercury
 
-`src/srn_model/tools/extracted/environment/Mercury6.2.jar`와 macOS Apple Silicon용 Java 8을 동봉했다. 이 Mac에서는 실행기가 Java 8을 자동 탐색한다. Intel Mac/Linux/Windows에서는 해당 플랫폼의 Java 8을 준비하고 `--java /path/to/java8/bin/java`로 지정한다. 시스템 Java 설정은 바꾸지 않는다. Java 26에서는 기존 Mercury의 BASE64Encoder 의존성 문제가 관찰되었다.
+`src/srn_model/tools/extracted/environment/Mercury6.2.jar`와 Java 8을 동봉했다. macOS Apple Silicon 번들(`extracted/java8/`)과 Linux x64 Zulu 8(`extracted/java8-linux/`) 모두 실행기가 자동 탐색한다. 다른 플랫폼에서는 해당 플랫폼의 Java 8을 준비하고 `MERCURY_JAVA` 환경변수 또는 `--java /path/to/java8/bin/java`로 지정한다. 시스템 Java 설정은 바꾸지 않는다. Java 26에서는 기존 Mercury의 BASE64Encoder 의존성 문제가 관찰되었다.
 
-**git 저장소에는 Java 8(`extracted/java8/`)과 원본 ZIP 2개가 포함되지 않는다**(용량 문제로 `.gitignore` 처리, 로컬 패키지에만 있음). 클론한 환경에서는 Zulu 8 빌드를 따로 받아 `MERCURY_JAVA` 환경변수 또는 `--java` 옵션으로 지정하면 된다.
+**git 저장소에는 Java 8 두 벌(`extracted/java8/`, `extracted/java8-linux/`)과 원본 ZIP 2개가 포함되지 않는다**(용량 문제로 `.gitignore` 처리, 로컬 패키지에만 있음). 클론한 환경에서는 Zulu 8 빌드를 따로 받아 `MERCURY_JAVA` 환경변수 또는 `--java` 옵션으로 지정하면 된다.
 
 원 배포 ZIP 두 개와 `extracted/distribution`, `extracted/manual.txt`도 포함했다. Python 실행기는 Mercury CLI를 호출한다. GUI 수업은 배포본의 설명을 확인해 별도로 구성한다. 이 패키지의 검증 범위는 CLI 모델링 실습이다.
 
@@ -29,8 +29,9 @@ python3 -m venv .venv
 - `src/srn_model/mercury/`: 모델 생성기, CTMC·Monte Carlo·DES 검증, 단위 테스트, 그림과 기존 결과.
 - `src/srn_model/tools/`: Mercury 배포본, JAR, Java 8, 매뉴얼.
 - `data/`: 모델 실행·실측 비교에 필요한 보정 데이터 및 E7/E8 원시 기록.
-- `lectures/`: 회차별 강의 실습 패키지. 1회차 `lectures/lecture01/`은 장비 한 대 Petri net 모델(`models/`), 원커맨드 실행기 `run_sample.py`(기준값 자동 검증), 실행 기록(`results/`), 슬라이드 빌드 스크립트(`deck/`)로 구성한다.
-- `slides/`: 회차별 슬라이드 덱 산출물(1회차 `lecture01_first_petri_net.pptx` 및 대조용 PDF).
+- `lectures/`: 회차별 강의 실습 패키지. `lecture01`–`lecture18`이 각각 모델(`models/*.mry`), 원커맨드 실행기 `run_sample.py`(기준값 자동 검증), 실행 기록(`results/`), 슬라이드 빌드 스크립트(`deck/`)로 구성된다.
+- `lectures/common/`: 회차 공용 자산 — 덱 레이아웃 라이브러리 `deck_lib.py`(1회차 라이브러리 + 범용 Petri net 그리기·CTMC 상태그래프·손계산·행렬 헬퍼), 공통 Mercury 실행기 `run_mercury.py`, 매뉴얼 추출 화면 `figs/`(32종).
+- `slides/`: 회차별 슬라이드 덱 산출물(각 회차 `.pptx` 및 대조용 PDF).
 - `web/`: Java 설치 없이 브라우저에서 Mercury 6.2 CLI를 실행하는 CheerpJ 기반 웹 실행기(`app/`, `runner/`, `assemble.sh`, `serve.py`, GitHub Pages 워크플로우). 자세한 사용법은 [web/README.md](web/README.md)를 참조한다.
 - `SYLLABUS.md`: 목표, 8회 수업 구성, 평가 및 운영안.
 - `LABS.md`: 회차별 실습 절차와 제출 기준.

@@ -1,0 +1,22 @@
+SPN C10 {
+ place Up(tokens=1);
+ place Down(tokens=0);
+ timedTransition Fail(inputs=[Up], outputs=[Down], delay=100);
+ timedTransition Repair(inputs=[Down], outputs=[Up], delay=10);
+ metric a = transientAnalysis(time=evalTime, expression="P{#Up=1}");
+}
+SPN C20 {
+ place Up(tokens=1);
+ place Down(tokens=0);
+ timedTransition Fail(inputs=[Up], outputs=[Down], delay=100);
+ timedTransition Repair(inputs=[Down], outputs=[Up], delay=20);
+ metric a = transientAnalysis(time=evalTime, expression="P{#Up=1}");
+}
+evalTime=10.0;
+main {
+ for evalTime in [10.0,25.0,50.0,75.0,100.0,150.0,200.0,250.0,300.0,400.0] {
+  x = solve(C10,a);
+  y = solve(C20,a);
+  println("RESULT,sc,"..evalTime..","..x..","..y);
+ }
+}

@@ -1,0 +1,15 @@
+SPN Erl2 {
+ place Down(tokens=1);
+ place Mid(tokens=0);
+ place Done(tokens=0);
+ timedTransition S1(inputs=[Down], outputs=[Mid], delay=5);
+ timedTransition S2(inputs=[Mid], outputs=[Done], delay=5);
+ metric cdf = transientAnalysis(time=evalTime, expression="P{#Done=1}");
+}
+evalTime=5.0;
+main {
+ for evalTime in [5.0,10.0,20.0,40.0] {
+  c = solve(Erl2,cdf);
+  println("RESULT,erl2,"..evalTime..","..c);
+ }
+}

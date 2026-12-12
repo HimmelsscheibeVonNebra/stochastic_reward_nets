@@ -35,6 +35,7 @@ def find_java():
     if os.environ.get("MERCURY_JAVA"):
         return Path(os.environ["MERCURY_JAVA"])
     cands = sorted((REPO / "src/srn_model/tools/extracted/java8").glob("*/Contents/Home/bin/java"))
+    cands += sorted((REPO / "src/srn_model/tools/extracted/java8-linux").glob("*/bin/java"))
     if not cands:
         sys.exit("Java 8을 찾을 수 없습니다. MERCURY_JAVA를 지정하세요.")
     return cands[0]

@@ -1,0 +1,14 @@
+SPN Rep {
+ place Up(tokens=1);
+ place Down(tokens=0);
+ timedTransition Fail(inputs=[Up], outputs=[Down], delay=100);
+ timedTransition Repair(inputs=[Down], outputs=[Up], delay=10);
+ metric avail = transientAnalysis(time=evalTime, expression="P{#Up=1}");
+}
+evalTime=50.0;
+main {
+ for evalTime in [50.0,100.0,200.0,400.0] {
+  a = solve(Rep,avail);
+  println("RESULT,rep,"..evalTime..","..a);
+ }
+}

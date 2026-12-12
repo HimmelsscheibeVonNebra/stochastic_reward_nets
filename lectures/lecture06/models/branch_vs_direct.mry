@@ -1,0 +1,26 @@
+SPN Branch {
+ place Ready(tokens=1);
+ place Choice(tokens=0);
+ place A(tokens=0);
+ place B(tokens=0);
+ timedTransition Arm(inputs=[Ready], outputs=[Choice], delay=1);
+ immediateTransition GoA(inputs=[Choice], outputs=[A], weight=1);
+ immediateTransition GoB(inputs=[Choice], outputs=[B], weight=3);
+ metric pa = transientAnalysis(time=evalTime, expression="P{#A=1}");
+}
+SPN Direct {
+ place Ready(tokens=1);
+ place A(tokens=0);
+ place B(tokens=0);
+ timedTransition ToA(inputs=[Ready], outputs=[A], delay=4);
+ timedTransition ToB(inputs=[Ready], outputs=[B], delay=1.3333333333333333);
+ metric pa = transientAnalysis(time=evalTime, expression="P{#A=1}");
+}
+evalTime=1.0;
+main {
+ for evalTime in [1.0,2.0,5.0,10.0] {
+  a = solve(Branch,pa);
+  b = solve(Direct,pa);
+  println("RESULT,bvd,"..evalTime..","..a..","..b);
+ }
+}

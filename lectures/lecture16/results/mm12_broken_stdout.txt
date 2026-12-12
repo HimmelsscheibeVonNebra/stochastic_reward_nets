@@ -1,0 +1,2 @@
+EIC
+RESULT,mm0,0,0,0,0

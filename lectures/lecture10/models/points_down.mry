@@ -1,0 +1,14 @@
+SPN PtD {
+ place Up(tokens=0);
+ place Down(tokens=1);
+ timedTransition Fail(inputs=[Up], outputs=[Down], delay=100);
+ timedTransition Repair(inputs=[Down], outputs=[Up], delay=10);
+ metric p = transientAnalysis(time=evalTime, expression="P{#Up=1}");
+}
+evalTime=1.0;
+main {
+ for evalTime in [1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,15.0,20.0] {
+  p = solve(PtD,p);
+  println("RESULT,ptd,"..evalTime..","..p);
+ }
+}
