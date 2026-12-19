@@ -37,6 +37,7 @@ main {
   gap: 18px; padding: 18px 22px; max-width: 1400px; margin: 0 auto;
 }
 .pane { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.discussion { max-width: 1400px; margin: 0 auto; padding: 18px 22px; }
 .pane-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .pane-head label { font-weight: 700; font-size: 13.5px; color: var(--primary); }
 .hint { color: var(--muted); font-size: 12px; }
