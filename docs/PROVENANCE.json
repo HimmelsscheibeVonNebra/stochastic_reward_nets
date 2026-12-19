@@ -4,7 +4,7 @@
   "layout": "original relative paths preserved; virtualenv and caches excluded",
   "files": [
     {
-      "path": "LABS.md",
+      "path": "docs/research-track/LABS.md",
       "sha256": "80931270628e3910fcc2bea659832ed73c1a4bdd43515b81868d9f043932365f"
     },
     {
@@ -12,7 +12,7 @@
       "sha256": "142da24696ef388eb2521e089d9a534c0fd85ff76b2500620c41a3b318155185"
     },
     {
-      "path": "SYLLABUS.md",
+      "path": "docs/research-track/SYLLABUS.md",
       "sha256": "b162986f204c6881691a5ed959eb8808b88d08389f8a649706184f4f19acb1ce"
     },
     {
