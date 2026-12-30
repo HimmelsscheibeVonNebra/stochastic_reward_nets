@@ -1,5 +1,7 @@
 # 13회차 샘플 패키지 — 정상상태 시뮬레이션과 워밍업
 
+이론 교안: [THEORY.md](THEORY.md)
+
 13회차 실습 "정상상태 시뮬레이션과 워밍업"의 모델·실행기·기록을 하나로 묶은
 패키지. 슬라이드 덱(`slides/lecture13_stationary_simulation_warmup.pptx`)에
 인용한 모든 실행값이 여기서 재현·보존된다.

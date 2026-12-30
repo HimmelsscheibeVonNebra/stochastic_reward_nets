@@ -11,7 +11,7 @@
 
 ## 기본 과정 빠른 시작
 
-회차별 슬라이드는 `slides/`에, 실습 패키지는 `lectures/lecture01`–`lecture18`에 있다. 회차 폴더에서 실행기를 돌리면 모델을 실행하고 기준값과 자동으로 대조한다.
+회차별 이론 교안은 각 회차 폴더의 `THEORY.md`([1회차](lectures/lecture01/THEORY.md))에, 슬라이드는 `slides/`에, 실습 패키지는 `lectures/lecture01`–`lecture18`에 있다. 회차 폴더에서 실행기를 돌리면 모델을 실행하고 기준값과 자동으로 대조한다.
 
 ```bash
 cd lectures/lecture01
@@ -48,7 +48,7 @@ python3 -m venv .venv
 - `src/srn_model/mercury/`: 모델 생성기, CTMC·Monte Carlo·DES 검증, 단위 테스트, 그림과 기존 결과.
 - `src/srn_model/tools/`: Mercury 배포본, JAR, Java 8, 매뉴얼.
 - `data/`: 모델 실행·실측 비교에 필요한 보정 데이터 및 E7/E8 원시 기록.
-- `lectures/`: 회차별 강의 실습 패키지. `lecture01`–`lecture18`이 각각 모델(`models/*.mry`), 원커맨드 실행기 `run_sample.py`(기준값 자동 검증), 실행 기록(`results/`), 슬라이드 빌드 스크립트(`deck/`)로 구성된다.
+- `lectures/`: 회차별 강의 실습 패키지. `lecture01`–`lecture18`이 각각 모델(`models/*.mry`), 원커맨드 실행기 `run_sample.py`(기준값 자동 검증), 실행 기록(`results/`), 이론 교안(`THEORY.md`), 슬라이드 빌드 스크립트(`deck/`)로 구성된다.
 - `lectures/common/`: 회차 공용 자산 — 덱 레이아웃 라이브러리 `deck_lib.py`(1회차 라이브러리 + 범용 Petri net 그리기·CTMC 상태그래프·손계산·행렬 헬퍼), 공통 Mercury 실행기 `run_mercury.py`, 매뉴얼 추출 화면 `figs/`(32종).
 - `slides/`: 회차별 슬라이드 덱 산출물(각 회차 `.pptx` 및 대조용 PDF).
 - `web/`: Java 설치 없이 브라우저에서 Mercury 6.2 CLI를 실행하는 CheerpJ 기반 웹 실행기(`app/`, `runner/`, `assemble.sh`, `serve.py`, GitHub Pages 워크플로우). 자세한 사용법은 [web/README.md](web/README.md)를 참조한다.

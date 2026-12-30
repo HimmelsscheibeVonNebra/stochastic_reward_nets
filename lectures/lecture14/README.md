@@ -1,5 +1,7 @@
 # 14회차 샘플 패키지 — 평균이 같은 지수·Erlang 수리
 
+이론 교안: [THEORY.md](THEORY.md)
+
 14회차 실습 "평균이 같은 지수·Erlang 수리"의 모델·실행기·기록을 하나로 묶은
 패키지. 슬라이드 덱(`slides/lecture14_exp_vs_erlang.pptx`)에 인용한 모든
 실행값이 여기서 재현된다.

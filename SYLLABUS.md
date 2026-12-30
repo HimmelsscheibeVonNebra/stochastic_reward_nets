@@ -20,28 +20,28 @@
 
 ## 회차 구성
 
-각 회차는 슬라이드 덱 하나(`slides/`)와 실습 패키지 하나(`lectures/lectureNN/`)로 이루어진다.
+각 회차는 이론 교안(표의 주제 링크), 슬라이드 덱 하나(`slides/`), 실습 패키지 하나(`lectures/lectureNN/`)로 이루어진다. 교안은 핵심 개념, 손계산, 깊이 보기, 흔한 오해, 심화 문제를 담는다.
 
 | 회차 | 주제 | 핵심 예제 | 실습 모델 (`models/`) |
 |---:|---|---|---|
-| 1 | 첫 Petri net | 장비 한 대의 작동·고장, 작동 시작과 고장 시작 비교 | `single_machine_up_start`, `single_machine_down_start`, `curve_up`, `curve_down` |
-| 2 | 시간 전이와 발화 경쟁 | 평균 지연을 전이율로 환산, 두 전이의 경쟁 | `race`, `race25`, `race_curve` |
-| 3 | 즉시 전이의 가중치와 우선순위 | 가중치 1 대 3 분기, 우선순위 상향 | `branch_equal`, `branch_weight`, `branch_priority` |
-| 4 | 공유 자원과 동시성 | 장비 두 대와 수리 인력 한 명, 가드와 inhibitor arc | `shared2`, `shared2_curve`, `inhibit_ok`, `inhibit_blocked` |
-| 5 | 도달 가능 marking과 불변량 | marking 열거, 인력 반환 arc가 빠진 모델 | `shared2`, `shared2_broken`, `broken_curve` |
-| 6 | SPN에서 CTMC로 | 즉시 분기를 없애고 생성행렬 Q 유도 | `branch_vs_direct` |
-| 7 | 정상상태 분포 | πQ = 0 풀이, 수리시간 10시간과 20시간 | `steady_delay10`, `steady_delay20`, `steady_curve` |
-| 8 | SRN과 보상 | 가용 여부 보상과 작동 대수 보상 | `rewards2` |
-| 9 | 정상상태 보상으로 설계 비교 | 수리 인력 한 명과 두 명 | `shared2_r1`, `shared2_r2` |
-| 10 | 과도해석과 누적 보상 | 시점 작동 확률, 첫 10시간의 기대 가동시간 | `points_down`, `curve_down`, `grid_fine` |
-| 11 | 흡수와 최초 도달 | 최초 고장에서 멈추는 모델과 수리를 계속하는 모델 | `norep_up`, `norep_curve`, `rep_up` |
-| 12 | 과도 시뮬레이션과 신뢰구간 | 수치해석 값과 표본 크기별 추정값 비교 | `surv_ref` |
-| 13 | 정상상태 시뮬레이션과 워밍업 | 워밍업 길이와 관측 길이의 영향 | `stsim_w0`, `stsim_w50`, `stsim_w5000` |
-| 14 | 평균이 같은 지수·Erlang 수리 | 평균 10시간 지수와 2단계 Erlang | `exp_repair`, `erlang2_repair` |
-| 15 | 유한 용량 대기열 | M/M/1/1 손계산, M/M/1/2 모델 | `mm11`, `mm12` |
-| 16 | 민감도와 오류 진단 | 용량과 서비스 지연 변경, 흔한 모델 오류 진단 | `mm11`, `mm12`, `mm13`, `mm12_s05`, `mm12_broken` |
-| 17 | 종합 예제 ① 공유 수리 | 수리 인력 추가가 가용도에 주는 효과 | `shared2_r1`, `shared2_r2`, `shared2_r3` |
-| 18 | 종합 예제 ② 대기열 용량 선택 | 차단 확률 목표에 맞는 용량 고르기 | `mm11`, `mm12`, `mm13`, `mm14` |
+| 1 | [첫 Petri net](lectures/lecture01/THEORY.md) | 장비 한 대의 작동·고장, 작동 시작과 고장 시작 비교 | `single_machine_up_start`, `single_machine_down_start`, `curve_up`, `curve_down` |
+| 2 | [시간 전이와 발화 경쟁](lectures/lecture02/THEORY.md) | 평균 지연을 전이율로 환산, 두 전이의 경쟁 | `race`, `race25`, `race_curve` |
+| 3 | [즉시 전이의 가중치와 우선순위](lectures/lecture03/THEORY.md) | 가중치 1 대 3 분기, 우선순위 상향 | `branch_equal`, `branch_weight`, `branch_priority` |
+| 4 | [공유 자원과 동시성](lectures/lecture04/THEORY.md) | 장비 두 대와 수리 인력 한 명, 가드와 inhibitor arc | `shared2`, `shared2_curve`, `inhibit_ok`, `inhibit_blocked` |
+| 5 | [도달 가능 marking과 불변량](lectures/lecture05/THEORY.md) | marking 열거, 인력 반환 arc가 빠진 모델 | `shared2`, `shared2_broken`, `broken_curve` |
+| 6 | [SPN에서 CTMC로](lectures/lecture06/THEORY.md) | 즉시 분기를 없애고 생성행렬 Q 유도 | `branch_vs_direct` |
+| 7 | [정상상태 분포](lectures/lecture07/THEORY.md) | πQ = 0 풀이, 수리시간 10시간과 20시간 | `steady_delay10`, `steady_delay20`, `steady_curve` |
+| 8 | [SRN과 보상](lectures/lecture08/THEORY.md) | 가용 여부 보상과 작동 대수 보상 | `rewards2` |
+| 9 | [정상상태 보상으로 설계 비교](lectures/lecture09/THEORY.md) | 수리 인력 한 명과 두 명 | `shared2_r1`, `shared2_r2` |
+| 10 | [과도해석과 누적 보상](lectures/lecture10/THEORY.md) | 시점 작동 확률, 첫 10시간의 기대 가동시간 | `points_down`, `curve_down`, `grid_fine` |
+| 11 | [흡수와 최초 도달](lectures/lecture11/THEORY.md) | 최초 고장에서 멈추는 모델과 수리를 계속하는 모델 | `norep_up`, `norep_curve`, `rep_up` |
+| 12 | [과도 시뮬레이션과 신뢰구간](lectures/lecture12/THEORY.md) | 수치해석 값과 표본 크기별 추정값 비교 | `surv_ref` |
+| 13 | [정상상태 시뮬레이션과 워밍업](lectures/lecture13/THEORY.md) | 워밍업 길이와 관측 길이의 영향 | `stsim_w0`, `stsim_w50`, `stsim_w5000` |
+| 14 | [평균이 같은 지수·Erlang 수리](lectures/lecture14/THEORY.md) | 평균 10시간 지수와 2단계 Erlang | `exp_repair`, `erlang2_repair` |
+| 15 | [유한 용량 대기열](lectures/lecture15/THEORY.md) | M/M/1/1 손계산, M/M/1/2 모델 | `mm11`, `mm12` |
+| 16 | [민감도와 오류 진단](lectures/lecture16/THEORY.md) | 용량과 서비스 지연 변경, 흔한 모델 오류 진단 | `mm11`, `mm12`, `mm13`, `mm12_s05`, `mm12_broken` |
+| 17 | [종합 예제 ① 공유 수리](lectures/lecture17/THEORY.md) | 수리 인력 추가가 가용도에 주는 효과 | `shared2_r1`, `shared2_r2`, `shared2_r3` |
+| 18 | [종합 예제 ② 대기열 용량 선택](lectures/lecture18/THEORY.md) | 차단 확률 목표에 맞는 용량 고르기 | `mm11`, `mm12`, `mm13`, `mm14` |
 
 회차당 약 50장이며 구성은 도입 5장, 개념과 손계산 9장, 모델 정의 9장, Mercury 모델 작성 12장, 실행과 결과 8장, 조건 변경 비교 5장, 요약과 확인 문제 2장이다. 자세한 제작 기준과 강사용 검산 기준값은 [slide_making_plan.md](slide_making_plan.md)에 있다.
 

@@ -1,5 +1,7 @@
 # 6회차 샘플 패키지 — SPN에서 CTMC로
 
+이론 교안: [THEORY.md](THEORY.md)
+
 6회차 실습 "SPN에서 CTMC로"의 모델·실행기·기록을 하나로 묶은 패키지.
 슬라이드 덱(`slides/lecture06_from_spn_to_ctmc.pptx`)에 인용한 모든 실제 실행값이 여기서 재현된다.
 

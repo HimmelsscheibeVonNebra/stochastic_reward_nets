@@ -1,5 +1,7 @@
 # 1회차 샘플 패키지 — 장비 한 대 Petri net
 
+이론 교안: [THEORY.md](THEORY.md)
+
 1회차 실습 "첫 Petri net"의 모델·실행기·기록을 하나로 묶은 패키지.
 슬라이드 덱(`slides/lecture01_first_petri_net.pptx`)에 인용한 모든 실제
 실행값이 여기서 재현된다.

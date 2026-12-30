@@ -1,5 +1,7 @@
 # 17회차 샘플 패키지 — 종합 예제 ① 공유 수리
 
+이론 교안: [THEORY.md](THEORY.md)
+
 17회차 실습 "종합 예제 ① 공유 수리"의 모델·실행기·기록을 하나로 묶은
 패키지. 슬라이드 덱(`slides/lecture17_capstone_shared_repair.pptx`)에 인용한
 모든 실제 실행값이 여기서 재현된다.

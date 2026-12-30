@@ -1,5 +1,7 @@
 # 12회차 샘플 패키지 — 과도 시뮬레이션과 신뢰구간
 
+이론 교안: [THEORY.md](THEORY.md)
+
 12회차 실습 "과도 시뮬레이션과 신뢰구간"의 모델·실행기·기록을 하나로 묶은
 패키지. 슬라이드 덱(`slides/lecture12_transient_simulation_ci.pptx`)에 인용한
 모든 실행값이 여기서 재현된다.
