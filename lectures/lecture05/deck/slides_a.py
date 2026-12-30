@@ -268,7 +268,7 @@ def s09(prs):
        "한번 차면 절대 완전히 비지 않는 place 묶음입니다.\n토큰 순환 구조(오늘 Up↔Down)가 전형적인 trap입니다.",
        size=12.5, color=TEXT, leading=1.3)
     tx(s, 0.55, 4.05, 12.2, 0.4,
-       "오늘 net에서 — Repairman 단독은 둘 다 아닙니다(빠져도 다시 찹니다). 오늘 오류 모델은 siphon처럼 굽니다.",
+       "오늘 net에서 — {Repairman}은 siphon이면서 trap입니다(Repair가 쓴 만큼 돌려줍니다). 오류 모델에서는 돌려주지 않아 siphon이기만 합니다.",
        size=13.5, bold=True, color=INK)
     tx(s, 0.55, 4.6, 12.2, 1.3,
        "Mercury의 Structural Analysis 창에는 이 검사 결과가 Siphons/Traps 탭으로 들어 있습니다(22장).\n"

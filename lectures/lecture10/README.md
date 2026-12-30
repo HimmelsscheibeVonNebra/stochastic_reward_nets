@@ -22,7 +22,7 @@ python3 run_sample.py --list     # 모델/기준값 목록만
 | 파일 | 내용 |
 |---|---|
 | models/points_down.mry | 고장 시작 시점 확률, t=1–20h |
-| models/curve_down.mry | 0–60h 1h 간격 곡선(51점) |
+| models/curve_down.mry | 0–40h 1h, 40–60h 2h 간격 곡선(51점) |
 | models/grid_fine.mry | 0–10h 0.1h 간격(101점) — 수치 적분용 |
 
 ## 기준값 대조표 (run_sample.py가 자동 검증)

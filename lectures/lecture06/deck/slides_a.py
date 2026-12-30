@@ -187,7 +187,7 @@ def s07(prs):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     header(s, 7, "B", "vanishing marking", "머무는 시간이 0인 상태 — CTMC에서 사라집니다")
     def_card(s, 0.55, 1.75, 6.3, 2.3, "vanishing marking (소멸 상태)",
-        "활성화된 전이가 즉시(immediate) 전이뿐인 marking.\n"
+        "활성화된 전이 가운데 즉시(immediate) 전이가 있는 marking.\n"
         "즉시 전이는 시간 0에 발화하므로 이 상태에 머무는 시간이 0입니다.\n"
         "→ CTMC의 상태에서 제거됩니다.",
         formula="머무는 시간 = 0 → 상태에서 제외")
@@ -337,8 +337,8 @@ def s12(prs):
     tx(s, 8.4, 4.95, 4.4, 0.5, "M1 = Choice에 토큰 — 다음 순간 이미 A나 B",
        size=11.5, color=MUTED, align=PP_ALIGN.CENTER, leading=1.2)
     tx(s, 0.55, 5.15, 7.6, 1.1,
-       "판정 기준 — 활성 전이가 '즉시 전이뿐'이면 vanishing, 'timed가 하나라도' 있으면 tangible.\n"
-       "M0은 Arm(timed)이 활성이므로 시간이 흐르고, M1은 GoA·GoB(즉시)뿐이므로 시간 0에 통과합니다.",
+       "판정 기준 — 활성 전이에 '즉시 전이가 하나라도' 있으면 vanishing, 없으면 tangible(흡수 상태 포함).\n"
+       "M0은 Arm(timed)이 활성이므로 시간이 흐르고, M1은 GoA·GoB(즉시)가 활성이므로 시간 0에 통과합니다.",
        size=13, color=TEXT, leading=1.35)
     footer(s, "CTMC의 상태는 tangible 3개(M0, M2, M3) — 13장 Direct와 상태 수가 같아집니다")
     note(s, "5회차 marking 열거 기술의 재사용 + 새 분류 기준(vanishing/tangible). M1을 표에서 지우면 다음 장.")

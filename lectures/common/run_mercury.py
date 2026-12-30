@@ -30,6 +30,12 @@ def find_java():
     sys.exit("Java 8을 찾을 수 없습니다. MERCURY_JAVA=/path/to/java8/bin/java 를 지정하세요.")
 
 
+def rel(path):
+    """기록용 경로 — 저장소 안이면 상대 경로, 밖이면 파일 이름만(개인 폴더 이름을 남기지 않는다)."""
+    p = Path(path)
+    return p.relative_to(REPO).as_posix() if p.is_relative_to(REPO) else p.name
+
+
 def parse_results(text):
     """stdout → [(tag, time, [values])]"""
     rows = []
@@ -83,9 +89,9 @@ def main(lecture_dir, models, checks, title="샘플 패키지", extra_check=None
     if cmds or not (outdir / "execution.json").exists():
         ver = subprocess.run([str(java), "-version"], capture_output=True, text=True).stderr.strip()
         (outdir / "execution.json").write_text(json.dumps({
-            "java": str(java), "java_version": ver, "jar": str(JAR),
+            "java": rel(java), "java_version": ver, "jar": rel(JAR),
             "jar_sha256": hashlib.sha256(JAR.read_bytes()).hexdigest(),
-            "commands": cmds,
+            "commands": [[rel(x) if os.path.isabs(x) else x for x in c] for c in cmds],
         }, ensure_ascii=False, indent=2))
 
     # 검증

@@ -62,7 +62,7 @@ def s27(prs):
        "0…10h 구간(진한 부분)이 오늘\n적분의 대상입니다(다음 장).",
        size=12.5, color=TEXT, leading=1.4)
     tx(s, 9.05, 5.6, 3.8, 1.0,
-       "데이터 — results/curve_down_stdout.txt\n0–60h, 1h 간격 51점(실제 실행값).\n차트 패턴은 1회차 곡선 슬라이드와 동일.",
+       "데이터 — results/curve_down_stdout.txt\n0–40h 1h, 이후 2h 간격 51점(실행값).\n차트 패턴은 1회차 곡선 슬라이드와 동일.",
        size=11, color=MUTED, leading=1.3)
     note(s, "계획서 시범 41장. '0..10 구간 적분 면적 강조는 설명 텍스트로' — 차트 안 음영 대신 우측 텍스트로 안내.")
 

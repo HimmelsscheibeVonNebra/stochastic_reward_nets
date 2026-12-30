@@ -406,10 +406,10 @@ def s43(prs):
 
 def s44(prs):
     s = prs.slides.add_slide(prs.slide_layouts[6])
-    header(s, 44, "G", "언제 시뮬레이션인가 — 확장", "수치해석이 못 하는 두 가지")
+    header(s, 44, "G", "언제 시뮬레이션인가 — 확장", "수치해석이 어려워지는 두 경우")
     cards = [
-        ("상태폭발", "장비 20대 → 상태 2²⁰≈100만 개\nCTMC 방정식을 세울 수 없음\n→ 시뮬레이션만 현실적", PRIMARY, TINT),
-        ("비마르코프", "수리시간이 지수가 아님(실측 분포)\nCTMC 정의 자체가 안 섬\n→ 14회차에서 위상형으로 직접 확인", ACCENT, GTINT),
+        ("상태폭발", "서로 다른 장비 20대 → 2²⁰≈100만 개\n(같은 장비면 묶어서 21개)\n→ 묶을 수 없으면 시뮬레이션이 현실적", PRIMARY, TINT),
+        ("비마르코프", "수리시간이 지수가 아님(실측 분포)\nUp/Down 2상태 CTMC로는 못 씀\n→ 위상형으로 나누면 CTMC(14회차)", ACCENT, GTINT),
     ]
     for i, (t, d, c, tint) in enumerate(cards):
         x = 0.55 + i*6.35
