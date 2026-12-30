@@ -19,6 +19,12 @@ PKG = Path(__file__).resolve().parent
 REPO = PKG.parents[1]
 JAR = REPO / "src/srn_model/tools/extracted/environment/Mercury6.2.jar"
 
+
+def rel(path):
+    """기록용 경로 — 저장소 안이면 상대 경로, 밖이면 파일 이름만(개인 폴더 이름을 남기지 않는다)."""
+    p = Path(path)
+    return p.relative_to(REPO).as_posix() if p.is_relative_to(REPO) else p.name
+
 # 계획서 검산 기준(강사용): 모델명, 시점, 기준값, 허용 절대오차.
 # 수치해석 정밀도 10^-7이므로 허용오차는 그보다 살짝 여유 있게 잡는다.
 EXPECTED = {
@@ -66,16 +72,16 @@ def main():
     outdir = PKG / "results"
     outdir.mkdir(exist_ok=True)
     meta = {
-        "java": str(java),
+        "java": rel(java),
         "java_version": subprocess.run([str(java), "-version"], capture_output=True, text=True).stderr.strip(),
-        "jar": str(JAR),
+        "jar": rel(JAR),
         "jar_sha256": hashlib.sha256(JAR.read_bytes()).hexdigest(),
         "commands": [],
     }
     all_rows = []
     for m in models:
         cmd = [str(java), "-Djava.awt.headless=true", "-Xmx2048m", "-jar", str(JAR), "-cli", str(m)]
-        meta["commands"].append(cmd)
+        meta["commands"].append([rel(x) if Path(x).is_absolute() else x for x in cmd])
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=600, cwd=outdir)
         (outdir / f"{m.stem}_stdout.txt").write_text(proc.stdout)
         (outdir / f"{m.stem}_stderr.txt").write_text(proc.stderr)
