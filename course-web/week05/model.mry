@@ -1,0 +1,39 @@
+SPN Good {
+ place Rack(tokens=3);
+ place Ride(tokens=0);
+ place Shop(tokens=0);
+ place Bench(tokens=1);
+ timedTransition Rent(inputs=[Rack], outputs=[Ride], delay=9, serverType="InfiniteServer");
+ timedTransition Return(inputs=[Ride], outputs=[Rack], delay=1, serverType="InfiniteServer");
+ timedTransition Break(inputs=[Ride], outputs=[Shop], delay=10, serverType="InfiniteServer");
+ timedTransition Fix(inputs=[Shop,Bench], outputs=[Rack,Bench], delay=5, serverType="InfiniteServer");
+ metric rack = stationaryAnalysis(method="direct", expression="E{#Rack}");
+ metric ride = stationaryAnalysis(method="direct", expression="E{#Ride}");
+ metric shop = stationaryAnalysis(method="direct", expression="E{#Shop}");
+}
+SPN Book {
+ place Rack(tokens=3);
+ place Ride(tokens=0);
+ place Shop(tokens=0);
+ place Bench(tokens=1);
+ timedTransition Rent(inputs=[Rack], outputs=[Ride], delay=9, serverType="InfiniteServer");
+ timedTransition Return(inputs=[Ride], outputs=[Rack], delay=1, serverType="InfiniteServer");
+ timedTransition Break(inputs=[Ride], outputs=[Shop], delay=10, serverType="InfiniteServer");
+ timedTransition Fix(inputs=[Shop,Bench], outputs=[Bench], delay=5, serverType="InfiniteServer");
+ metric rack = transientAnalysis(time=evalTime, expression="E{#Rack}");
+ metric ride = transientAnalysis(time=evalTime, expression="E{#Ride}");
+ metric shop = transientAnalysis(time=evalTime, expression="E{#Shop}");
+}
+evalTime=84.0;
+main {
+ a = solve(Good,rack);
+ b = solve(Good,ride);
+ c = solve(Good,shop);
+ println("RESULT,good,0,"..a..","..b..","..c);
+ for evalTime in [21.0,42.0,84.0] {
+  a = solve(Book,rack);
+  b = solve(Book,ride);
+  c = solve(Book,shop);
+  println("RESULT,book,"..evalTime..","..a..","..b..","..c);
+ }
+}

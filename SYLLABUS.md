@@ -2,6 +2,8 @@
 
 확률적 보상망(Stochastic Reward Net, SRN)으로 시스템의 고장·수리·대기를 모델링하고, Mercury 6.2로 해석해 결과를 손계산과 대조하는 18회 과정이다.
 
+회차마다 다른 시나리오로 배우는 [웹 강의](https://himmelsscheibevonnebra.github.io/courses/stochastic-reward-nets/)도 같은 순서로 되어 있다.
+
 ## 운영
 
 - **분량:** 주 1회, 회당 180분, 18회(총 54시간).

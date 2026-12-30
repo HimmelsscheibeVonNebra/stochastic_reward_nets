@@ -1,0 +1,27 @@
+SPN Rover {
+ place Run(tokens=6);
+ place Stop(tokens=0);
+ timedTransition Fail(inputs=[Run], outputs=[Stop], inhibitors=[Stop(3)], delay=life, serverType="InfiniteServer");
+ timedTransition Revive(inputs=[Stop], outputs=[Run], inhibitors=[Stop(3)], delay=revive);
+ metric alive = transientAnalysis(time=evalTime, expression="P{#Stop<3}");
+}
+SPN Relay {
+ place Run(tokens=6);
+ place Stop(tokens=0);
+ timedTransition Fail(inputs=[Run], outputs=[Stop], inhibitors=[Stop(3)], delay=life, serverType="InfiniteServer");
+ timedTransition Revive(inputs=[Stop], outputs=[Run], inhibitors=[Stop(3)], delay=revive);
+ timedTransition NextRover(inputs=[Stop(3)], outputs=[Run(3)], delay=100);
+ metric over = stationaryAnalysis(method="direct", expression="P{#Stop=3}");
+}
+life=2000;
+revive=400;
+evalTime=900.0;
+main {
+ for evalTime in [300.0,900.0,1800.0] {
+  s = solve(Rover,alive);
+  println("RESULT,alive,"..evalTime..","..s);
+ }
+ p = solve(Relay,over);
+ m = 100*(1-p)/p;
+ println("RESULT,mtta,0,"..p..","..m);
+}

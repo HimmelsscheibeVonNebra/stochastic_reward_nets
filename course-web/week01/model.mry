@@ -1,0 +1,27 @@
+evalTime=62.0;
+u=0;
+d=1;
+r=24;
+SPN Washer {
+ place Up(tokens=u);
+ place Down(tokens=d);
+ timedTransition Fail(inputs=[Up], outputs=[Down], delay=120);
+ timedTransition Repair(inputs=[Down], outputs=[Up], delay=r);
+ metric now = transientAnalysis(time=evalTime, expression="P{#Up=1}");
+ metric long = stationaryAnalysis(method="direct", expression="P{#Up=1}");
+}
+main {
+ for evalTime in [12.0,24.0,62.0,240.0] {
+  u=0; d=1;
+  a = solve(Washer,now);
+  u=1; d=0;
+  b = solve(Washer,now);
+  println("RESULT,washer,"..evalTime..","..a..","..b);
+ }
+ u=0; d=1; evalTime=62.0;
+ for r in [12,24] {
+  a = solve(Washer,now);
+  b = solve(Washer,long);
+  println("RESULT,monday,"..r..","..a..","..b);
+ }
+}

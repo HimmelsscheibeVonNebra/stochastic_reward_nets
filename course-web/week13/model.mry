@@ -1,0 +1,18 @@
+SPN Gate {
+ place Free(tokens=40);
+ place Hall(tokens=0);
+ place Lane(tokens=2);
+ timedTransition Arrive(inputs=[Free], outputs=[Hall], delay=1/1.7);
+ timedTransition Check(inputs=[Hall,Lane], outputs=[Free,Lane], delay=1, serverType="InfiniteServer");
+ metric people = stationaryAnalysis(method="direct", expression="E{#Hall}");
+ metric spare = transientAnalysis(time=evalTime, expression="E{#Free}");
+}
+evalTime=30.0;
+main {
+ p = solve(Gate,people);
+ println("RESULT,steady,0,"..p);
+ for evalTime in [30.0,120.0,240.0] {
+  e = solve(Gate,spare);
+  println("RESULT,spare,"..evalTime..","..e);
+ }
+}

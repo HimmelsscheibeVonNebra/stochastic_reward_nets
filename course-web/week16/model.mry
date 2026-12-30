@@ -1,0 +1,69 @@
+SPN Robot {
+ place Rx;
+ place Slot(tokens=k);
+ place Tray;
+ place Ready(tokens=1);
+ place Stuck;
+ timedTransition Arrive(outputs=[Rx], delay=3);
+ immediateTransition Accept(inputs=[Rx,Slot], outputs=[Tray]);
+ immediateTransition Manual(inputs=[Rx], inhibitors=[Slot]);
+ timedTransition Dispense(inputs=[Tray,Ready], outputs=[Slot,Ready], delay=d);
+ timedTransition Jam(inputs=[Tray,Ready], outputs=[Tray,Stuck], delay=j);
+ timedTransition Fix(inputs=[Stuck], outputs=[Ready], delay=f);
+ metric full = stationaryAnalysis(method="direct", expression="P{#Tray=4}");
+ metric slot0 = stationaryAnalysis(method="direct", expression="P{#Slot=0}");
+ metric busy = stationaryAnalysis(method="direct", expression="P{(#Tray>0)AND(#Ready=1)}");
+}
+SPN NoInhibitor {
+ place Rx;
+ place Slot(tokens=4);
+ place Tray;
+ place Ready(tokens=1);
+ place Stuck;
+ timedTransition Arrive(outputs=[Rx], delay=3);
+ immediateTransition Accept(inputs=[Rx,Slot], outputs=[Tray]);
+ immediateTransition Manual(inputs=[Rx]);
+ timedTransition Dispense(inputs=[Tray,Ready], outputs=[Slot,Ready], delay=2);
+ timedTransition Jam(inputs=[Tray,Ready], outputs=[Tray,Stuck], delay=240);
+ timedTransition Fix(inputs=[Stuck], outputs=[Ready], delay=40);
+ metric full = stationaryAnalysis(method="direct", expression="P{#Tray=4}");
+ metric slot0 = stationaryAnalysis(method="direct", expression="P{#Slot=0}");
+ metric busy = stationaryAnalysis(method="direct", expression="P{(#Tray>0)AND(#Ready=1)}");
+}
+k=4;
+d=2.0;
+j=240.0;
+f=40.0;
+main {
+ for k in [4,5,0] {
+  a = solve(Robot,full);
+  b = solve(Robot,slot0);
+  c = solve(Robot,busy);
+  println("RESULT,slots,"..k..","..a..","..b..","..c);
+ }
+ k = 4;
+ d = 1.9;
+ a = solve(Robot,full);
+ b = solve(Robot,slot0);
+ c = solve(Robot,busy);
+ println("RESULT,dispense,1.9,"..a..","..b..","..c);
+ d = 0.5;
+ c = solve(Robot,busy);
+ println("RESULT,wrongdelay,0.5,"..c);
+ d = 2.0;
+ f = 20.0;
+ a = solve(Robot,full);
+ b = solve(Robot,slot0);
+ c = solve(Robot,busy);
+ println("RESULT,fix,20,"..a..","..b..","..c);
+ f = 40.0;
+ j = 480.0;
+ a = solve(Robot,full);
+ b = solve(Robot,slot0);
+ c = solve(Robot,busy);
+ println("RESULT,jam,480,"..a..","..b..","..c);
+ a = solve(NoInhibitor,full);
+ b = solve(NoInhibitor,slot0);
+ c = solve(NoInhibitor,busy);
+ println("RESULT,noinhibitor,0,"..a..","..b..","..c);
+}

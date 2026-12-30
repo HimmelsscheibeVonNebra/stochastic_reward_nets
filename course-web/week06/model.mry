@@ -1,0 +1,65 @@
+SPN Cafe {
+ place Clip(tokens=2);
+ place Slip(tokens=0);
+ place Drink(tokens=0);
+ place Dessert(tokens=0);
+ timedTransition Pay(inputs=[Clip], outputs=[Slip], delay=3);
+ immediateTransition ToDrink(inputs=[Slip], outputs=[Drink], weight=3);
+ immediateTransition ToDessert(inputs=[Slip], outputs=[Dessert], weight=1);
+ timedTransition Brew(inputs=[Drink], outputs=[Clip], delay=brew);
+ timedTransition Plate(inputs=[Dessert], outputs=[Clip], delay=plate);
+ metric full = stationaryAnalysis(method="direct", expression="P{#Clip=0}");
+ metric empty = stationaryAnalysis(method="direct", expression="P{#Clip=2}");
+ metric drink = stationaryAnalysis(method="direct", expression="E{#Drink}");
+ metric dessert = stationaryAnalysis(method="direct", expression="E{#Dessert}");
+}
+SPN Direct {
+ place Clip(tokens=2);
+ place Drink(tokens=0);
+ place Dessert(tokens=0);
+ timedTransition PayDrink(inputs=[Clip], outputs=[Drink], delay=4);
+ timedTransition PayDessert(inputs=[Clip], outputs=[Dessert], delay=12);
+ timedTransition Brew(inputs=[Drink], outputs=[Clip], delay=brew);
+ timedTransition Plate(inputs=[Dessert], outputs=[Clip], delay=plate);
+ metric full = stationaryAnalysis(method="direct", expression="P{#Clip=0}");
+ metric empty = stationaryAnalysis(method="direct", expression="P{#Clip=2}");
+ metric drink = stationaryAnalysis(method="direct", expression="E{#Drink}");
+ metric dessert = stationaryAnalysis(method="direct", expression="E{#Dessert}");
+}
+SPN Asked {
+ place Clip(tokens=2);
+ place Slip(tokens=0);
+ place Drink(tokens=0);
+ place Dessert(tokens=0);
+ timedTransition Pay(inputs=[Clip], outputs=[Slip], delay=3);
+ immediateTransition ToDrink(inputs=[Slip], outputs=[Drink], weight=3);
+ immediateTransition ToDessert(inputs=[Slip], outputs=[Dessert], weight=2);
+ timedTransition Brew(inputs=[Drink], outputs=[Clip], delay=brew);
+ timedTransition Plate(inputs=[Dessert], outputs=[Clip], delay=plate);
+ metric full = stationaryAnalysis(method="direct", expression="P{#Clip=0}");
+}
+brew=2.0;
+plate=4.0;
+main {
+ a = solve(Cafe,full);
+ b = solve(Cafe,empty);
+ c = solve(Cafe,drink);
+ d = solve(Cafe,dessert);
+ println("RESULT,cafe,0,"..a..","..b..","..c..","..d);
+ a = solve(Direct,full);
+ b = solve(Direct,empty);
+ c = solve(Direct,drink);
+ d = solve(Direct,dessert);
+ println("RESULT,direct,0,"..a..","..b..","..c..","..d);
+ a = solve(Asked,full);
+ println("RESULT,loop,0,"..a);
+ brew=1.0;
+ a = solve(Cafe,full);
+ b = solve(Asked,full);
+ println("RESULT,brew1,0,"..a..","..b);
+ brew=2.0;
+ plate=2.0;
+ a = solve(Cafe,full);
+ b = solve(Asked,full);
+ println("RESULT,plate2,0,"..a..","..b);
+}

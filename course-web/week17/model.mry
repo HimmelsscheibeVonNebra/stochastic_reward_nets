@@ -1,0 +1,35 @@
+SPN Island {
+ place Up(tokens=4);
+ place Down(tokens=0);
+ place Crew(tokens=c);
+ place Night(tokens=1);
+ place Day(tokens=0);
+ place Eve(tokens=0);
+ timedTransition Fail(inputs=[Up], outputs=[Down], delay=500, serverType="InfiniteServer");
+ timedTransition Repair(inputs=[Down,Crew], outputs=[Up,Crew], delay=50, serverType="InfiniteServer");
+ timedTransition ToDay(inputs=[Night], outputs=[Day], delay=8);
+ timedTransition ToEve(inputs=[Day], outputs=[Eve], delay=12);
+ timedTransition ToNight(inputs=[Eve], outputs=[Night], delay=4);
+ metric eup = stationaryAnalysis(method="iterative", expression="E{#Up}");
+ metric n0 = stationaryAnalysis(method="iterative", expression="P{(#Up=0)AND(#Night=1)}");
+ metric d1 = stationaryAnalysis(method="iterative", expression="P{(#Up=1)AND(#Day=1)}");
+ metric d0 = stationaryAnalysis(method="iterative", expression="P{(#Up=0)AND(#Day=1)}");
+ metric e2 = stationaryAnalysis(method="iterative", expression="P{(#Up=2)AND(#Eve=1)}");
+ metric e1 = stationaryAnalysis(method="iterative", expression="P{(#Up=1)AND(#Eve=1)}");
+ metric e0 = stationaryAnalysis(method="iterative", expression="P{(#Up=0)AND(#Eve=1)}");
+}
+c=1;
+main {
+ for c in [1,2,3,4] {
+  u = solve(Island,eup);
+  n0 = solve(Island,n0);
+  d1 = solve(Island,d1);
+  d0 = solve(Island,d0);
+  e2 = solve(Island,e2);
+  e1 = solve(Island,e1);
+  e0 = solve(Island,e0);
+  hours = 8760*(n0+d1+d0+e2+e1+e0);
+  kwh = 8760*300*(n0+d1+2*d0+e2+2*e1+3*e0);
+  println("RESULT,island,"..c..","..u..","..hours..","..kwh);
+ }
+}

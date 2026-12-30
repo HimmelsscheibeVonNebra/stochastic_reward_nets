@@ -1,0 +1,24 @@
+evalTime=10.0;
+x=30;
+SPN NightStop {
+ place Stop(tokens=1);
+ place OnBus(tokens=0);
+ place OnTaxi(tokens=0);
+ timedTransition Bus(inputs=[Stop], outputs=[OnBus], delay=20);
+ timedTransition Taxi(inputs=[Stop], outputs=[OnTaxi], delay=x);
+ metric pb = transientAnalysis(time=evalTime, expression="P{#OnBus=1}");
+ metric pt = transientAnalysis(time=evalTime, expression="P{#OnTaxi=1}");
+}
+main {
+ for evalTime in [5.0,10.0,20.0,30.0,60.0,200.0] {
+  b = solve(NightStop,pb);
+  t = solve(NightStop,pt);
+  println("RESULT,stop,"..evalTime..","..b..","..t);
+ }
+ evalTime=200.0;
+ for x in [10,60] {
+  b = solve(NightStop,pb);
+  t = solve(NightStop,pt);
+  println("RESULT,taxi,"..x..","..b..","..t);
+ }
+}

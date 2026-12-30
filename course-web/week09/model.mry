@@ -1,0 +1,23 @@
+SPN Pond {
+ place Run(tokens=2);
+ place Spare(tokens=s);
+ place Broken(tokens=0);
+ place Slot(tokens=0);
+ timedTransition Fail(inputs=[Run], outputs=[Broken,Slot], delay=1000, serverType="InfiniteServer");
+ timedTransition Repair(inputs=[Broken], outputs=[Spare], delay=rep, serverType="SingleServer");
+ immediateTransition Start(inputs=[Spare,Slot], outputs=[Run]);
+ metric one = stationaryAnalysis(method="iterative", expression="P{#Run=1}");
+ metric none = stationaryAnalysis(method="iterative", expression="P{#Run=0}");
+}
+s=0;
+rep=30;
+main {
+ for s in [0,1] {
+  for rep in [30,10] {
+   a = solve(Pond,one);
+   b = solve(Pond,none);
+   loss = 720*(1*a + 350*b);
+   println("RESULT,spare"..s..","..rep..","..a..","..b..","..loss);
+  }
+ }
+}

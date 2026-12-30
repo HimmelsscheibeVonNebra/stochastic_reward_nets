@@ -1,0 +1,17 @@
+SPN Fridge {
+ place On(tokens=1);
+ place Off(tokens=0);
+ place Heat(tokens=0);
+ timedTransition Cut(inputs=[On], outputs=[Off], inhibitors=[Heat(3)], delay=300);
+ timedTransition Restore(inputs=[Off], outputs=[On], inhibitors=[Heat(3)], delay=20);
+ timedTransition Warm(inputs=[Off], outputs=[Off,Heat], inhibitors=[Heat(3)], delay=40);
+ timedTransition Cool(inputs=[On,Heat], outputs=[On], inhibitors=[Heat(3)], delay=20);
+ metric safe = transientAnalysis(time=evalTime, expression="P{#Heat<3}");
+}
+evalTime=600.0;
+main {
+ for evalTime in [120.0,300.0,600.0] {
+  s = solve(Fridge,safe);
+  println("RESULT,safe,"..evalTime..","..s);
+ }
+}

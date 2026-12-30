@@ -1,0 +1,35 @@
+SPN Escalator {
+ place Run(tokens=1);
+ place Check(tokens=0);
+ place Broken(tokens=0);
+ timedTransition ToCheck(inputs=[Run], outputs=[Check], delay=100);
+ timedTransition Fail(inputs=[Run], outputs=[Broken], delay=400);
+ timedTransition Repair(inputs=[Broken], outputs=[Check], delay=repair);
+ timedTransition Pass(inputs=[Check], outputs=[Run], delay=check);
+ metric run = stationaryAnalysis(method="direct", expression="P{#Run=1}");
+ metric chk = stationaryAnalysis(method="direct", expression="P{#Check=1}");
+ metric brk = stationaryAnalysis(method="direct", expression="P{#Broken=1}");
+ metric runi = stationaryAnalysis(method="iterative", expression="P{#Run=1}");
+ metric at = transientAnalysis(time=evalTime, expression="P{#Run=1}");
+}
+repair=20.0;
+check=2.0;
+evalTime=10.0;
+main {
+ a = solve(Escalator,run);
+ b = solve(Escalator,chk);
+ c = solve(Escalator,brk);
+ d = solve(Escalator,runi);
+ println("RESULT,now,0,"..a..","..b..","..c..","..d);
+ for evalTime in [2.0,10.0,50.0] {
+  a = solve(Escalator,at);
+  println("RESULT,at,"..evalTime..","..a);
+ }
+ repair=10.0;
+ a = solve(Escalator,run);
+ println("RESULT,repair10,0,"..a);
+ repair=20.0;
+ check=1.0;
+ a = solve(Escalator,run);
+ println("RESULT,check1,0,"..a);
+}

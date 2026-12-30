@@ -1,0 +1,19 @@
+SPN Wind {
+ place Up(tokens=3);
+ place Down(tokens=0);
+ place Crew(tokens=c);
+ timedTransition Fail(inputs=[Up], outputs=[Down], delay=800, serverType="InfiniteServer");
+ timedTransition Repair(inputs=[Down,Crew], outputs=[Up,Crew], delay=40, serverType="InfiniteServer");
+ metric eup = stationaryAnalysis(method="direct", expression="E{#Up}");
+ metric all = stationaryAnalysis(method="direct", expression="P{#Up=3}");
+ metric none = stationaryAnalysis(method="direct", expression="P{#Up=0}");
+}
+c=1;
+main {
+ for c in [1,2,3] {
+  e = solve(Wind,eup);
+  a = solve(Wind,all);
+  n = solve(Wind,none);
+  println("RESULT,wind,"..c..","..e..","..a..","..n);
+ }
+}

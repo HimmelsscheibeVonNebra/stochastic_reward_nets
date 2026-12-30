@@ -7,6 +7,8 @@
 | **기본 과정** | 18회 × 180분 | 학부 고학년, 대학원 입문 | [SYLLABUS.md](SYLLABUS.md) |
 | 연구 트랙 | 8회 × 3시간 | 대학원생 | [docs/research-track/SYLLABUS.md](docs/research-track/SYLLABUS.md) |
 
+**[웹 강의](https://himmelsscheibevonnebra.github.io/courses/stochastic-reward-nets/)**는 기본 과정 18회를 회차마다 다른 현장 이야기로 다시 쓴 것이다. 세탁기 한 대에서 시작해 수강신청 서버로 끝나며, 브라우저에서 실습까지 할 수 있다. 원고는 [course-web/](course-web/README.md)에 있다.
+
 기본 과정은 장비 고장·수리, 공유 수리 인력, 유한 용량 대기열을 예제로 Petri net에서 CTMC, 보상, 과도해석, 시뮬레이션까지 다룬다. 연구 트랙은 컨테이너 장애 복구 모델을 실측 데이터로 보정하고 검증하는 사례 연구다.
 
 ## 기본 과정 빠른 시작

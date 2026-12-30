@@ -1,0 +1,30 @@
+SPN Stage {
+ place Up(tokens=n);
+ place Down(tokens=0);
+ timedTransition Fail(inputs=[Up], outputs=[Down], delay=12, serverType="InfiniteServer");
+ timedTransition Repair(inputs=[Down], outputs=[Up], delay=2, serverType="SingleServer");
+ metric dark = transientAnalysis(time=evalTime, expression="P{#Up=0}");
+}
+n=1;
+evalTime=1.0;
+main {
+ for n in [1,2] {
+  for evalTime in [1.0,2.0,4.0,8.0,10.0] {
+   p = solve(Stage,dark);
+   println("RESULT,dark"..n..","..evalTime..","..p);
+  }
+  a = 0;
+  for evalTime in [0.5,1.5,2.5,3.5,4.5,5.5,6.5,7.5,8.5,9.5] {
+   p = solve(Stage,dark);
+   a = a + 4*p;
+  }
+  for evalTime in [1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0] {
+   p = solve(Stage,dark);
+   a = a + 2*p;
+  }
+  evalTime = 10.0;
+  p = solve(Stage,dark);
+  a = (a + p)*0.5/3;
+  println("RESULT,area"..n..",10,"..a);
+ }
+}

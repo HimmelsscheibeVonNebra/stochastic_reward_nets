@@ -1,0 +1,66 @@
+evalTime=4.0;
+b=0;
+k=3;
+SPN OneBox {
+ place Belt(tokens=1);
+ place Fork(tokens=0);
+ place WantS(tokens=0);
+ place North(tokens=0);
+ place East(tokens=0);
+ place Bin(tokens=b);
+ place Manual(tokens=0);
+ timedTransition Arrive(inputs=[Belt], outputs=[Fork], delay=4);
+ immediateTransition GoN(inputs=[Fork], outputs=[North], weight=5, priority=1);
+ immediateTransition GoS(inputs=[Fork], outputs=[WantS], weight=3, priority=1);
+ immediateTransition GoE(inputs=[Fork], outputs=[East], weight=2, priority=1);
+ immediateTransition Drop(inputs=[WantS], outputs=[Bin], inhibitors=[Bin(3)], priority=2);
+ immediateTransition Hand(inputs=[WantS], outputs=[Manual], priority=1);
+ metric pn = transientAnalysis(time=evalTime, expression="P{#North=1}");
+ metric pe = transientAnalysis(time=evalTime, expression="P{#East=1}");
+ metric pm = transientAnalysis(time=evalTime, expression="P{#Manual=1}");
+}
+SPN SouthBin {
+ place Belt(tokens=1);
+ place Fork(tokens=0);
+ place WantS(tokens=0);
+ place Bin(tokens=0);
+ timedTransition Arrive(inputs=[Belt], outputs=[Belt,Fork], delay=4);
+ immediateTransition GoOther(inputs=[Fork], weight=7, priority=1);
+ immediateTransition GoS(inputs=[Fork], outputs=[WantS], weight=3, priority=1);
+ immediateTransition Drop(inputs=[WantS], outputs=[Bin], inhibitors=[Bin(k)], priority=2);
+ immediateTransition Hand(inputs=[WantS], priority=1);
+ timedTransition Clear(inputs=[Bin], delay=10);
+ metric full = stationaryAnalysis(method="direct", expression="P{#Bin=k}");
+}
+SPN Line {
+ place Shut(tokens=1);
+ place Gate(tokens=0);
+ place Busy(tokens=0);
+ place Normal(tokens=3);
+ place Urgent(tokens=1);
+ timedTransition Open(inputs=[Shut], outputs=[Gate], delay=4);
+ immediateTransition TakeU(inputs=[Urgent,Gate], outputs=[Busy], weight=1, priority=1);
+ immediateTransition TakeN(inputs=[Normal,Gate], outputs=[Busy], weight=1, priority=1);
+ timedTransition Scan(inputs=[Busy], outputs=[Gate], delay=4);
+ metric taken = transientAnalysis(time=evalTime, expression="P{#Urgent=0}");
+}
+main {
+ for evalTime in [4.0,80.0] {
+  b=0;
+  n = solve(OneBox,pn);
+  e = solve(OneBox,pe);
+  m = solve(OneBox,pm);
+  println("RESULT,empty,"..evalTime..","..n..","..e..","..m);
+  b=3;
+  n = solve(OneBox,pn);
+  e = solve(OneBox,pe);
+  m = solve(OneBox,pm);
+  println("RESULT,full,"..evalTime..","..n..","..e..","..m);
+  u = solve(Line,taken);
+  println("RESULT,urgent,"..evalTime..","..u);
+ }
+ for k in [1,3,7] {
+  f = solve(SouthBin,full);
+  println("RESULT,bin,"..k..","..f);
+ }
+}

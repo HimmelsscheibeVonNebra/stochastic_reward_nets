@@ -1,0 +1,29 @@
+SPN Enrol {
+ place Click(tokens=0);
+ place Room(tokens=0);
+ place Free(tokens=k);
+ place Worker(tokens=c);
+ timedTransition Arrive(outputs=[Click], delay=60/10.8);
+ immediateTransition Enter(inputs=[Click,Free], outputs=[Room]);
+ immediateTransition Refuse(inputs=[Click], inhibitors=[Free]);
+ timedTransition Serve(inputs=[Room,Worker], outputs=[Free,Worker], delay=20, serverType="InfiniteServer");
+ metric full = stationaryAnalysis(method="iterative", expression="P{#Free=0}");
+ metric inside = stationaryAnalysis(method="iterative", expression="E{#Room}");
+}
+k=25;
+c=4;
+main {
+ for k in [8,16,24,25,35] {
+  b = solve(Enrol,full);
+  n = solve(Enrol,inside);
+  w = 60*n/(10.8*(1-b)) - 20;
+  println("RESULT,four,"..k..","..b..","..n..","..w);
+ }
+ c = 5;
+ for k in [12,13,25] {
+  b = solve(Enrol,full);
+  n = solve(Enrol,inside);
+  w = 60*n/(10.8*(1-b)) - 20;
+  println("RESULT,five,"..k..","..b..","..n..","..w);
+ }
+}

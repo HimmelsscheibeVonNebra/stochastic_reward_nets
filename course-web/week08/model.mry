@@ -1,0 +1,31 @@
+SPN Rack {
+ place Up(tokens=4);
+ place Down(tokens=0);
+ place Crew(tokens=1);
+ timedTransition Fail(inputs=[Up], outputs=[Down], delay=480, serverType="InfiniteServer");
+ timedTransition Repair(inputs=[Down,Crew], outputs=[Up,Crew], delay=mttr, serverType="InfiniteServer");
+ metric eup = stationaryAnalysis(method="direct", expression="E{#Up}");
+ metric short = stationaryAnalysis(method="direct", expression="P{#Up<3}");
+ metric p4 = stationaryAnalysis(method="direct", expression="P{#Up=4}");
+ metric p3 = stationaryAnalysis(method="direct", expression="P{#Up=3}");
+ metric p2 = stationaryAnalysis(method="direct", expression="P{#Up=2}");
+ metric p1 = stationaryAnalysis(method="direct", expression="P{#Up=1}");
+}
+mttr=48;
+main {
+ for mttr in [24,48,72] {
+  e = solve(Rack,eup);
+  s = solve(Rack,short);
+  a = solve(Rack,p4);
+  b = solve(Rack,p3);
+  c = solve(Rack,p2);
+  d = solve(Rack,p1);
+  println("RESULT,state,"..mttr..","..e..","..s);
+  kw = 23.8*a + 21*b + 14*c + 7*d;
+  drops = b*3/480*720;
+  println("RESULT,reward,"..mttr..","..kw..","..drops);
+  hourly = s*20000*720;
+  each = drops*1000000;
+  println("RESULT,penalty,"..mttr..","..hourly..","..each);
+ }
+}

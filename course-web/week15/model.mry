@@ -1,0 +1,36 @@
+SPN RestStop {
+ place Gate;
+ place Free(tokens=k);
+ place Cars;
+ place Charger(tokens=c);
+ timedTransition Arrive(outputs=[Gate], delay=40);
+ immediateTransition Enter(inputs=[Gate,Free], outputs=[Cars]);
+ immediateTransition PassBy(inputs=[Gate], inhibitors=[Free]);
+ timedTransition Charge(inputs=[Cars,Charger], outputs=[Free,Charger], delay=d, serverType="InfiniteServer");
+ metric full = stationaryAnalysis(method="direct", expression="P{#Free=0}");
+ metric cars = stationaryAnalysis(method="direct", expression="E{#Cars}");
+ metric idle = stationaryAnalysis(method="direct", expression="P{#Cars=0}");
+}
+k=3;
+c=1;
+d=30.0;
+main {
+ for k in [1,2,3,5] {
+  f = solve(RestStop,full);
+  n = solve(RestStop,cars);
+  i = solve(RestStop,idle);
+  println("RESULT,places,"..k..","..f..","..n..","..i);
+ }
+ k = 3;
+ d = 20.0;
+ f = solve(RestStop,full);
+ n = solve(RestStop,cars);
+ i = solve(RestStop,idle);
+ println("RESULT,fast,0,"..f..","..n..","..i);
+ d = 30.0;
+ c = 2;
+ f = solve(RestStop,full);
+ n = solve(RestStop,cars);
+ i = solve(RestStop,idle);
+ println("RESULT,two,0,"..f..","..n..","..i);
+}

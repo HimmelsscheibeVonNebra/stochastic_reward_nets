@@ -1,0 +1,30 @@
+SPN Shop {
+ place Left(tokens=k);
+ place Done;
+ timedTransition Work(inputs=[Left], outputs=[Done], delay=24/k);
+ metric cdf = transientAnalysis(time=t, expression="P{#Left=0}");
+}
+SPN Queue {
+ place Room(tokens=4);
+ place Wait;
+ place Bench(tokens=1);
+ place Left;
+ place Did;
+ timedTransition Arrive(inputs=[Room], outputs=[Wait], delay=40);
+ immediateTransition Start(inputs=[Wait,Bench], outputs=[Left(k)]);
+ timedTransition Work(inputs=[Left], outputs=[Did], delay=24/k);
+ immediateTransition Finish(inputs=[Did(k)], outputs=[Bench,Room]);
+ metric nwait = stationaryAnalysis(method="direct", expression="E{#Wait}");
+}
+k=1;
+t=8.0;
+main {
+ for k in [1,3] {
+  for t in [8.0,24.0,48.0,72.0] {
+   c = solve(Shop,cdf);
+   println("RESULT,shop"..k..","..t..","..c);
+  }
+  w = solve(Queue,nwait);
+  println("RESULT,queue,"..k..","..w);
+ }
+}
