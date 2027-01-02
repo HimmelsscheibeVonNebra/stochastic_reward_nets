@@ -1,4 +1,4 @@
-# SRN과 Mercury로 배우는 확률적 시스템 모델링
+# Stochastic Reward Nets — SRN과 Mercury로 배우는 확률적 시스템 모델링
 
 확률적 보상망(SRN)으로 시스템을 모델링하고 Mercury 6.2로 해석하는 수업 패키지다. 두 과정이 들어 있다.
 

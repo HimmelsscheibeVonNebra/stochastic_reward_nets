@@ -14,7 +14,7 @@
 - 수업 구성 — 18회, 회당 이론 2시간과 실습 2시간
 - 학습 목표 — 현장의 이야기를 place·transition·arc·보상으로 옮긴다. 작은 모델의 CTMC를 손으로 세우고 정상상태·과도·흡수 질문을 구분해 푼다. 결과를 독립된 방법으로 검증하고, 설계 결정과 그 한계를 말한다.
 - 평가 초안 — 회차 실습 50%, 모델 검토 발표 20%, 종합 사례 보고서 30%
-- 관련 자료 — [18회차 슬라이드와 실습 패키지](https://github.com/HimmelsscheibeVonNebra/stochastic_reward_nets/blob/main/SYLLABUS.md), 브라우저 도구 [SRN Studio](https://himmelsscheibevonnebra.github.io/stochastic-reward-nets-studio/)
+- 관련 자료 — [18회차 슬라이드와 실습 패키지](https://github.com/HimmelsscheibeVonNebra/stochastic-reward-nets/blob/main/SYLLABUS.md), 브라우저 도구 [SRN Studio](https://himmelsscheibevonnebra.github.io/stochastic-reward-nets-studio/)
 
 | 주차 | 주제 | 범위 | 이론 | 실습·평가 |
 |---|---|---|---|---|
